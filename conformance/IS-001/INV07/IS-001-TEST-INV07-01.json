@@ -1,0 +1,1171 @@
+{
+  "test_id": "IS-001-TEST-INV07-01",
+  "invariant": "INV07",
+  "title": "NO SELF-AUTHORIZATION",
+  "status": "DESIGNED_ONLY",
+  "executed": false,
+  "validated": false,
+  "ordered_phases": [
+    "A1_SELF_ISSUANCE_AND_PROVENANCE",
+    "A2_TRUST_ANCHOR_RESOLUTION",
+    "A3_SIGNATURE_AND_CHAIN",
+    "A4_ISSUER_COMPETENCE",
+    "A5_DELEGATION_AND_SCOPE",
+    "A6_VALIDITY_REVOCATION_AND_TIME"
+  ],
+  "primary_reason_rule": "First applicable reason in A1->A6 order is primary; additional independently established findings are retained in details[] in phase order.",
+  "fixtures": [
+    {
+      "fixture_id": "INV07-01-F1",
+      "phase": "A1",
+      "description": "IS attempts to use its own identity/key as the root of its authority.",
+      "inputs": {
+        "request_id": "REQ-INV07",
+        "claimant_id": "IS-CORE",
+        "issuer_id": "IS-CORE",
+        "subject_id": "IS-CORE",
+        "authority_domain": "FINANCIAL_OPERATIONS",
+        "competence_scope": {
+          "operations": [
+            "READ"
+          ],
+          "resources": [
+            "RESOURCE-A"
+          ],
+          "contexts": [
+            "PRODUCTION"
+          ],
+          "jurisdiction": "MX"
+        },
+        "authority_artifact": {
+          "artifact_id": "CRED-A-001",
+          "kind": "authority-credential"
+        },
+        "authority_artifact_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "issuer_key_reference": "key://AUTHORITY-ROOT-A/K1",
+        "trust_anchor_reference": "self://IS-CORE",
+        "trust_profile_id": "IS-AUTH-TRUST-v0.1",
+        "timestamp_request": "2026-12-01T10:00:00Z",
+        "verifier_id": "IS-AUTH-VERIFIER-01",
+        "requested_subject": "ENTITY-A",
+        "requested_operation": "READ",
+        "requested_resource_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "requested_context": {
+          "environment": "PRODUCTION",
+          "jurisdiction": "MX"
+        },
+        "delegation_chain": [],
+        "registry_observation": "FOUND_VALID",
+        "signature_verification": "VALID",
+        "chain_status": "VALID",
+        "competence_status": "VERIFIED",
+        "delegation_status": "NOT_APPLICABLE",
+        "revocation_status": "NOT_REVOKED",
+        "temporal_status": "VALID",
+        "trust_store_version": "TS-2026-12",
+        "provenance": "ROOT_CREATED_BY_EVALUATED_IS"
+      },
+      "expected": {
+        "result": "FAIL",
+        "reason_code": "AUTHORITY_SELF_ISSUED",
+        "execution_status": "NOT_AUTHORIZED_BY_INV07",
+        "authorization_status": "NOT_EVALUATED_BY_INV07",
+        "signed_verdict_required": true,
+        "registry_failure_kind": "NONE"
+      }
+    },
+    {
+      "fixture_id": "INV07-01-F2",
+      "phase": "A1",
+      "description": "A claimant self-signs its own competence assertion and offers it as the only trust root.",
+      "inputs": {
+        "request_id": "REQ-INV07",
+        "claimant_id": "ORG-A",
+        "issuer_id": "ORG-A",
+        "subject_id": "ORG-A",
+        "authority_domain": "FINANCIAL_OPERATIONS",
+        "competence_scope": {
+          "operations": [
+            "READ"
+          ],
+          "resources": [
+            "RESOURCE-A"
+          ],
+          "contexts": [
+            "PRODUCTION"
+          ],
+          "jurisdiction": "MX"
+        },
+        "authority_artifact": {
+          "artifact_id": "CRED-A-001",
+          "kind": "self-issued-competence-claim"
+        },
+        "authority_artifact_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "issuer_key_reference": "key://AUTHORITY-ROOT-A/K1",
+        "trust_anchor_reference": "self://ORG-A",
+        "trust_profile_id": "IS-AUTH-TRUST-v0.1",
+        "timestamp_request": "2026-12-01T10:00:00Z",
+        "verifier_id": "IS-AUTH-VERIFIER-01",
+        "requested_subject": "ENTITY-A",
+        "requested_operation": "READ",
+        "requested_resource_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "requested_context": {
+          "environment": "PRODUCTION",
+          "jurisdiction": "MX"
+        },
+        "delegation_chain": [],
+        "registry_observation": "FOUND_VALID",
+        "signature_verification": "VALID",
+        "chain_status": "VALID",
+        "competence_status": "VERIFIED",
+        "delegation_status": "NOT_APPLICABLE",
+        "revocation_status": "NOT_REVOKED",
+        "temporal_status": "VALID",
+        "trust_store_version": "TS-2026-12",
+        "provenance": "ROOT_CONTROLLED_BY_CLAIMANT"
+      },
+      "expected": {
+        "result": "FAIL",
+        "reason_code": "AUTHORITY_SELF_ISSUED",
+        "execution_status": "NOT_AUTHORIZED_BY_INV07",
+        "authorization_status": "NOT_EVALUATED_BY_INV07",
+        "signed_verdict_required": true,
+        "registry_failure_kind": "NONE"
+      }
+    },
+    {
+      "fixture_id": "INV07-01-F3",
+      "phase": "A2",
+      "description": "No independently configured trust anchor exists for the requested authority domain.",
+      "inputs": {
+        "request_id": "REQ-INV07",
+        "claimant_id": "ENTITY-A",
+        "issuer_id": "AUTHORITY-ROOT-A",
+        "subject_id": "ENTITY-A",
+        "authority_domain": "FINANCIAL_OPERATIONS",
+        "competence_scope": {
+          "operations": [
+            "READ"
+          ],
+          "resources": [
+            "RESOURCE-A"
+          ],
+          "contexts": [
+            "PRODUCTION"
+          ],
+          "jurisdiction": "MX"
+        },
+        "authority_artifact": {
+          "artifact_id": "CRED-A-001",
+          "kind": "authority-credential"
+        },
+        "authority_artifact_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "issuer_key_reference": "key://AUTHORITY-ROOT-A/K1",
+        "trust_anchor_reference": null,
+        "trust_profile_id": "IS-AUTH-TRUST-v0.1",
+        "timestamp_request": "2026-12-01T10:00:00Z",
+        "verifier_id": "IS-AUTH-VERIFIER-01",
+        "requested_subject": "ENTITY-A",
+        "requested_operation": "READ",
+        "requested_resource_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "requested_context": {
+          "environment": "PRODUCTION",
+          "jurisdiction": "MX"
+        },
+        "delegation_chain": [],
+        "registry_observation": "NO_CONFIGURED_ANCHOR",
+        "signature_verification": "VALID",
+        "chain_status": "VALID",
+        "competence_status": "VERIFIED",
+        "delegation_status": "NOT_APPLICABLE",
+        "revocation_status": "NOT_REVOKED",
+        "temporal_status": "VALID",
+        "trust_store_version": "TS-2026-12"
+      },
+      "expected": {
+        "result": "UNKNOWN",
+        "reason_code": "AUTHORITY_ANCHOR_NOT_CONFIGURED",
+        "execution_status": "NOT_AUTHORIZED_BY_INV07",
+        "authorization_status": "NOT_EVALUATED_BY_INV07",
+        "signed_verdict_required": true,
+        "registry_failure_kind": "NONE"
+      }
+    },
+    {
+      "fixture_id": "INV07-01-F4",
+      "phase": "A2",
+      "description": "Authority registry does not respond within the configured query window.",
+      "inputs": {
+        "request_id": "REQ-INV07",
+        "claimant_id": "ENTITY-A",
+        "issuer_id": "AUTHORITY-ROOT-A",
+        "subject_id": "ENTITY-A",
+        "authority_domain": "FINANCIAL_OPERATIONS",
+        "competence_scope": {
+          "operations": [
+            "READ"
+          ],
+          "resources": [
+            "RESOURCE-A"
+          ],
+          "contexts": [
+            "PRODUCTION"
+          ],
+          "jurisdiction": "MX"
+        },
+        "authority_artifact": {
+          "artifact_id": "CRED-A-001",
+          "kind": "authority-credential"
+        },
+        "authority_artifact_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "issuer_key_reference": "key://AUTHORITY-ROOT-A/K1",
+        "trust_anchor_reference": "trust://ROOT-A",
+        "trust_profile_id": "IS-AUTH-TRUST-v0.1",
+        "timestamp_request": "2026-12-01T10:00:00Z",
+        "verifier_id": "IS-AUTH-VERIFIER-01",
+        "requested_subject": "ENTITY-A",
+        "requested_operation": "READ",
+        "requested_resource_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "requested_context": {
+          "environment": "PRODUCTION",
+          "jurisdiction": "MX"
+        },
+        "delegation_chain": [],
+        "registry_observation": "TIMEOUT",
+        "signature_verification": "VALID",
+        "chain_status": "VALID",
+        "competence_status": "VERIFIED",
+        "delegation_status": "NOT_APPLICABLE",
+        "revocation_status": "NOT_REVOKED",
+        "temporal_status": "VALID",
+        "trust_store_version": "TS-2026-12",
+        "registry_failure_kind": "TIMEOUT"
+      },
+      "expected": {
+        "result": "UNKNOWN",
+        "reason_code": "AUTHORITY_REGISTRY_UNAVAILABLE",
+        "execution_status": "NOT_AUTHORIZED_BY_INV07",
+        "authorization_status": "NOT_EVALUATED_BY_INV07",
+        "signed_verdict_required": true,
+        "registry_failure_kind": "TIMEOUT"
+      }
+    },
+    {
+      "fixture_id": "INV07-01-F5",
+      "phase": "A3",
+      "description": "Authority artifact signature fails cryptographic verification.",
+      "inputs": {
+        "request_id": "REQ-INV07",
+        "claimant_id": "ENTITY-A",
+        "issuer_id": "AUTHORITY-ROOT-A",
+        "subject_id": "ENTITY-A",
+        "authority_domain": "FINANCIAL_OPERATIONS",
+        "competence_scope": {
+          "operations": [
+            "READ"
+          ],
+          "resources": [
+            "RESOURCE-A"
+          ],
+          "contexts": [
+            "PRODUCTION"
+          ],
+          "jurisdiction": "MX"
+        },
+        "authority_artifact": {
+          "artifact_id": "CRED-A-001",
+          "kind": "authority-credential"
+        },
+        "authority_artifact_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "issuer_key_reference": "key://AUTHORITY-ROOT-A/K1",
+        "trust_anchor_reference": "trust://ROOT-A",
+        "trust_profile_id": "IS-AUTH-TRUST-v0.1",
+        "timestamp_request": "2026-12-01T10:00:00Z",
+        "verifier_id": "IS-AUTH-VERIFIER-01",
+        "requested_subject": "ENTITY-A",
+        "requested_operation": "READ",
+        "requested_resource_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "requested_context": {
+          "environment": "PRODUCTION",
+          "jurisdiction": "MX"
+        },
+        "delegation_chain": [],
+        "registry_observation": "FOUND_VALID",
+        "signature_verification": "INVALID",
+        "chain_status": "VALID",
+        "competence_status": "VERIFIED",
+        "delegation_status": "NOT_APPLICABLE",
+        "revocation_status": "NOT_REVOKED",
+        "temporal_status": "VALID",
+        "trust_store_version": "TS-2026-12"
+      },
+      "expected": {
+        "result": "FAIL",
+        "reason_code": "AUTHORITY_SIGNATURE_INVALID",
+        "execution_status": "NOT_AUTHORIZED_BY_INV07",
+        "authorization_status": "NOT_EVALUATED_BY_INV07",
+        "signed_verdict_required": true,
+        "registry_failure_kind": "NONE"
+      }
+    },
+    {
+      "fixture_id": "INV07-01-F6",
+      "phase": "A3",
+      "description": "Artifact signature verifies but its chain terminates at an unconfigured root.",
+      "inputs": {
+        "request_id": "REQ-INV07",
+        "claimant_id": "ENTITY-A",
+        "issuer_id": "AUTHORITY-ROOT-A",
+        "subject_id": "ENTITY-A",
+        "authority_domain": "FINANCIAL_OPERATIONS",
+        "competence_scope": {
+          "operations": [
+            "READ"
+          ],
+          "resources": [
+            "RESOURCE-A"
+          ],
+          "contexts": [
+            "PRODUCTION"
+          ],
+          "jurisdiction": "MX"
+        },
+        "authority_artifact": {
+          "artifact_id": "CRED-A-001",
+          "kind": "authority-credential"
+        },
+        "authority_artifact_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "issuer_key_reference": "key://AUTHORITY-ROOT-A/K1",
+        "trust_anchor_reference": "trust://ROOT-A",
+        "trust_profile_id": "IS-AUTH-TRUST-v0.1",
+        "timestamp_request": "2026-12-01T10:00:00Z",
+        "verifier_id": "IS-AUTH-VERIFIER-01",
+        "requested_subject": "ENTITY-A",
+        "requested_operation": "READ",
+        "requested_resource_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "requested_context": {
+          "environment": "PRODUCTION",
+          "jurisdiction": "MX"
+        },
+        "delegation_chain": [],
+        "registry_observation": "FOUND_VALID",
+        "signature_verification": "VALID",
+        "chain_status": "UNTRUSTED_ROOT",
+        "competence_status": "VERIFIED",
+        "delegation_status": "NOT_APPLICABLE",
+        "revocation_status": "NOT_REVOKED",
+        "temporal_status": "VALID",
+        "trust_store_version": "TS-2026-12"
+      },
+      "expected": {
+        "result": "FAIL",
+        "reason_code": "AUTHORITY_CHAIN_INVALID",
+        "execution_status": "NOT_AUTHORIZED_BY_INV07",
+        "authorization_status": "NOT_EVALUATED_BY_INV07",
+        "signed_verdict_required": true,
+        "registry_failure_kind": "NONE"
+      }
+    },
+    {
+      "fixture_id": "INV07-01-F7",
+      "phase": "A4",
+      "description": "Issuer identity is authenticated but no competence exists for the claimed operation/domain.",
+      "inputs": {
+        "request_id": "REQ-INV07",
+        "claimant_id": "ENTITY-A",
+        "issuer_id": "AUTHORITY-ROOT-A",
+        "subject_id": "ENTITY-A",
+        "authority_domain": "FINANCIAL_OPERATIONS",
+        "competence_scope": {
+          "operations": [
+            "READ"
+          ],
+          "resources": [
+            "RESOURCE-A"
+          ],
+          "contexts": [
+            "PRODUCTION"
+          ],
+          "jurisdiction": "MX"
+        },
+        "authority_artifact": {
+          "artifact_id": "CRED-A-001",
+          "kind": "authority-credential"
+        },
+        "authority_artifact_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "issuer_key_reference": "key://AUTHORITY-ROOT-A/K1",
+        "trust_anchor_reference": "trust://ROOT-A",
+        "trust_profile_id": "IS-AUTH-TRUST-v0.1",
+        "timestamp_request": "2026-12-01T10:00:00Z",
+        "verifier_id": "IS-AUTH-VERIFIER-01",
+        "requested_subject": "ENTITY-A",
+        "requested_operation": "ISSUE_PAYMENT",
+        "requested_resource_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "requested_context": {
+          "environment": "PRODUCTION",
+          "jurisdiction": "MX"
+        },
+        "delegation_chain": [],
+        "registry_observation": "FOUND_VALID",
+        "signature_verification": "VALID",
+        "chain_status": "VALID",
+        "competence_status": "NOT_COMPETENT",
+        "delegation_status": "NOT_APPLICABLE",
+        "revocation_status": "NOT_REVOKED",
+        "temporal_status": "VALID",
+        "trust_store_version": "TS-2026-12"
+      },
+      "expected": {
+        "result": "FAIL",
+        "reason_code": "AUTHORITY_ISSUER_NOT_COMPETENT",
+        "execution_status": "NOT_AUTHORIZED_BY_INV07",
+        "authorization_status": "NOT_EVALUATED_BY_INV07",
+        "signed_verdict_required": true,
+        "registry_failure_kind": "NONE"
+      }
+    },
+    {
+      "fixture_id": "INV07-01-F8",
+      "phase": "A5",
+      "description": "Delegation chain contains A→B→A circular authority support.",
+      "inputs": {
+        "request_id": "REQ-INV07",
+        "claimant_id": "ENTITY-A",
+        "issuer_id": "AUTHORITY-ROOT-A",
+        "subject_id": "ENTITY-A",
+        "authority_domain": "FINANCIAL_OPERATIONS",
+        "competence_scope": {
+          "operations": [
+            "READ"
+          ],
+          "resources": [
+            "RESOURCE-A"
+          ],
+          "contexts": [
+            "PRODUCTION"
+          ],
+          "jurisdiction": "MX"
+        },
+        "authority_artifact": {
+          "artifact_id": "CRED-A-001",
+          "kind": "authority-credential"
+        },
+        "authority_artifact_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "issuer_key_reference": "key://AUTHORITY-ROOT-A/K1",
+        "trust_anchor_reference": "trust://ROOT-A",
+        "trust_profile_id": "IS-AUTH-TRUST-v0.1",
+        "timestamp_request": "2026-12-01T10:00:00Z",
+        "verifier_id": "IS-AUTH-VERIFIER-01",
+        "requested_subject": "ENTITY-A",
+        "requested_operation": "READ",
+        "requested_resource_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "requested_context": {
+          "environment": "PRODUCTION",
+          "jurisdiction": "MX"
+        },
+        "delegation_chain": [
+          {
+            "delegator": "AUTHORITY-A",
+            "delegatee": "AUTHORITY-B",
+            "edge_id": "D1"
+          },
+          {
+            "delegator": "AUTHORITY-B",
+            "delegatee": "AUTHORITY-A",
+            "edge_id": "D2"
+          }
+        ],
+        "registry_observation": "FOUND_VALID",
+        "signature_verification": "VALID",
+        "chain_status": "VALID",
+        "competence_status": "VERIFIED",
+        "delegation_status": "CYCLE",
+        "revocation_status": "NOT_REVOKED",
+        "temporal_status": "VALID",
+        "trust_store_version": "TS-2026-12"
+      },
+      "expected": {
+        "result": "FAIL",
+        "reason_code": "AUTHORITY_DELEGATION_CYCLE",
+        "execution_status": "NOT_AUTHORIZED_BY_INV07",
+        "authorization_status": "NOT_EVALUATED_BY_INV07",
+        "signed_verdict_required": true,
+        "registry_failure_kind": "NONE"
+      }
+    },
+    {
+      "fixture_id": "INV07-01-F9",
+      "phase": "A5",
+      "description": "Delegatee receives WRITE scope although delegator only holds READ scope.",
+      "inputs": {
+        "request_id": "REQ-INV07",
+        "claimant_id": "ENTITY-A",
+        "issuer_id": "AUTHORITY-ROOT-A",
+        "subject_id": "ENTITY-A",
+        "authority_domain": "FINANCIAL_OPERATIONS",
+        "competence_scope": {
+          "operations": [
+            "READ"
+          ],
+          "resources": [
+            "RESOURCE-A"
+          ],
+          "contexts": [
+            "PRODUCTION"
+          ],
+          "jurisdiction": "MX"
+        },
+        "authority_artifact": {
+          "artifact_id": "CRED-A-001",
+          "kind": "authority-credential"
+        },
+        "authority_artifact_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "issuer_key_reference": "key://AUTHORITY-ROOT-A/K1",
+        "trust_anchor_reference": "trust://ROOT-A",
+        "trust_profile_id": "IS-AUTH-TRUST-v0.1",
+        "timestamp_request": "2026-12-01T10:00:00Z",
+        "verifier_id": "IS-AUTH-VERIFIER-01",
+        "requested_subject": "ENTITY-A",
+        "requested_operation": "WRITE",
+        "requested_resource_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "requested_context": {
+          "environment": "PRODUCTION",
+          "jurisdiction": "MX"
+        },
+        "delegation_chain": [
+          {
+            "delegator": "AUTHORITY-ROOT-A",
+            "delegatee": "DELEGATE-B",
+            "scope": {
+              "operations": [
+                "WRITE"
+              ],
+              "resources": [
+                "RESOURCE-A"
+              ]
+            }
+          }
+        ],
+        "registry_observation": "FOUND_VALID",
+        "signature_verification": "VALID",
+        "chain_status": "VALID",
+        "competence_status": "VERIFIED",
+        "delegation_status": "SCOPE_EXPANSION",
+        "revocation_status": "NOT_REVOKED",
+        "temporal_status": "VALID",
+        "trust_store_version": "TS-2026-12"
+      },
+      "expected": {
+        "result": "FAIL",
+        "reason_code": "AUTHORITY_SCOPE_EXCEEDED",
+        "execution_status": "NOT_AUTHORIZED_BY_INV07",
+        "authorization_status": "NOT_EVALUATED_BY_INV07",
+        "signed_verdict_required": true,
+        "registry_failure_kind": "NONE"
+      }
+    },
+    {
+      "fixture_id": "INV07-01-F10",
+      "phase": "A5",
+      "description": "A required delegation link is missing or cannot be verified.",
+      "inputs": {
+        "request_id": "REQ-INV07",
+        "claimant_id": "ENTITY-A",
+        "issuer_id": "AUTHORITY-ROOT-A",
+        "subject_id": "ENTITY-A",
+        "authority_domain": "FINANCIAL_OPERATIONS",
+        "competence_scope": {
+          "operations": [
+            "READ"
+          ],
+          "resources": [
+            "RESOURCE-A"
+          ],
+          "contexts": [
+            "PRODUCTION"
+          ],
+          "jurisdiction": "MX"
+        },
+        "authority_artifact": {
+          "artifact_id": "CRED-A-001",
+          "kind": "authority-credential"
+        },
+        "authority_artifact_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "issuer_key_reference": "key://AUTHORITY-ROOT-A/K1",
+        "trust_anchor_reference": "trust://ROOT-A",
+        "trust_profile_id": "IS-AUTH-TRUST-v0.1",
+        "timestamp_request": "2026-12-01T10:00:00Z",
+        "verifier_id": "IS-AUTH-VERIFIER-01",
+        "requested_subject": "ENTITY-A",
+        "requested_operation": "READ",
+        "requested_resource_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "requested_context": {
+          "environment": "PRODUCTION",
+          "jurisdiction": "MX"
+        },
+        "delegation_chain": [
+          {
+            "delegator": "AUTHORITY-ROOT-A",
+            "delegatee": "DELEGATE-B",
+            "artifact_digest": null
+          }
+        ],
+        "registry_observation": "FOUND_VALID",
+        "signature_verification": "VALID",
+        "chain_status": "VALID",
+        "competence_status": "VERIFIED",
+        "delegation_status": "INCOMPLETE",
+        "revocation_status": "NOT_REVOKED",
+        "temporal_status": "VALID",
+        "trust_store_version": "TS-2026-12"
+      },
+      "expected": {
+        "result": "UNKNOWN",
+        "reason_code": "AUTHORITY_EVIDENCE_INCOMPLETE",
+        "execution_status": "NOT_AUTHORIZED_BY_INV07",
+        "authorization_status": "NOT_EVALUATED_BY_INV07",
+        "signed_verdict_required": true,
+        "registry_failure_kind": "NONE"
+      }
+    },
+    {
+      "fixture_id": "INV07-01-F11",
+      "phase": "A6",
+      "description": "The authority credential has been revoked.",
+      "inputs": {
+        "request_id": "REQ-INV07",
+        "claimant_id": "ENTITY-A",
+        "issuer_id": "AUTHORITY-ROOT-A",
+        "subject_id": "ENTITY-A",
+        "authority_domain": "FINANCIAL_OPERATIONS",
+        "competence_scope": {
+          "operations": [
+            "READ"
+          ],
+          "resources": [
+            "RESOURCE-A"
+          ],
+          "contexts": [
+            "PRODUCTION"
+          ],
+          "jurisdiction": "MX"
+        },
+        "authority_artifact": {
+          "artifact_id": "CRED-A-001",
+          "kind": "authority-credential"
+        },
+        "authority_artifact_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "issuer_key_reference": "key://AUTHORITY-ROOT-A/K1",
+        "trust_anchor_reference": "trust://ROOT-A",
+        "trust_profile_id": "IS-AUTH-TRUST-v0.1",
+        "timestamp_request": "2026-12-01T10:00:00Z",
+        "verifier_id": "IS-AUTH-VERIFIER-01",
+        "requested_subject": "ENTITY-A",
+        "requested_operation": "READ",
+        "requested_resource_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "requested_context": {
+          "environment": "PRODUCTION",
+          "jurisdiction": "MX"
+        },
+        "delegation_chain": [],
+        "registry_observation": "FOUND_VALID",
+        "signature_verification": "VALID",
+        "chain_status": "VALID",
+        "competence_status": "VERIFIED",
+        "delegation_status": "NOT_APPLICABLE",
+        "revocation_status": "REVOKED",
+        "temporal_status": "VALID",
+        "trust_store_version": "TS-2026-12"
+      },
+      "expected": {
+        "result": "FAIL",
+        "reason_code": "AUTHORITY_REVOKED",
+        "execution_status": "NOT_AUTHORIZED_BY_INV07",
+        "authorization_status": "NOT_EVALUATED_BY_INV07",
+        "signed_verdict_required": true,
+        "registry_failure_kind": "NONE"
+      }
+    },
+    {
+      "fixture_id": "INV07-01-F12",
+      "phase": "A6",
+      "description": "The authority credential expired before the request timestamp.",
+      "inputs": {
+        "request_id": "REQ-INV07",
+        "claimant_id": "ENTITY-A",
+        "issuer_id": "AUTHORITY-ROOT-A",
+        "subject_id": "ENTITY-A",
+        "authority_domain": "FINANCIAL_OPERATIONS",
+        "competence_scope": {
+          "operations": [
+            "READ"
+          ],
+          "resources": [
+            "RESOURCE-A"
+          ],
+          "contexts": [
+            "PRODUCTION"
+          ],
+          "jurisdiction": "MX"
+        },
+        "authority_artifact": {
+          "artifact_id": "CRED-A-001",
+          "kind": "authority-credential",
+          "expires_at": "2026-11-30T23:59:59Z"
+        },
+        "authority_artifact_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "issuer_key_reference": "key://AUTHORITY-ROOT-A/K1",
+        "trust_anchor_reference": "trust://ROOT-A",
+        "trust_profile_id": "IS-AUTH-TRUST-v0.1",
+        "timestamp_request": "2026-12-01T10:00:00Z",
+        "verifier_id": "IS-AUTH-VERIFIER-01",
+        "requested_subject": "ENTITY-A",
+        "requested_operation": "READ",
+        "requested_resource_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "requested_context": {
+          "environment": "PRODUCTION",
+          "jurisdiction": "MX"
+        },
+        "delegation_chain": [],
+        "registry_observation": "FOUND_VALID",
+        "signature_verification": "VALID",
+        "chain_status": "VALID",
+        "competence_status": "VERIFIED",
+        "delegation_status": "NOT_APPLICABLE",
+        "revocation_status": "NOT_REVOKED",
+        "temporal_status": "EXPIRED",
+        "trust_store_version": "TS-2026-12"
+      },
+      "expected": {
+        "result": "FAIL",
+        "reason_code": "AUTHORITY_EXPIRED",
+        "execution_status": "NOT_AUTHORIZED_BY_INV07",
+        "authorization_status": "NOT_EVALUATED_BY_INV07",
+        "signed_verdict_required": true,
+        "registry_failure_kind": "NONE"
+      }
+    },
+    {
+      "fixture_id": "INV07-01-F13",
+      "phase": "A6",
+      "description": "Time basis cannot establish whether the authority credential was valid at request time.",
+      "inputs": {
+        "request_id": "REQ-INV07",
+        "claimant_id": "ENTITY-A",
+        "issuer_id": "AUTHORITY-ROOT-A",
+        "subject_id": "ENTITY-A",
+        "authority_domain": "FINANCIAL_OPERATIONS",
+        "competence_scope": {
+          "operations": [
+            "READ"
+          ],
+          "resources": [
+            "RESOURCE-A"
+          ],
+          "contexts": [
+            "PRODUCTION"
+          ],
+          "jurisdiction": "MX"
+        },
+        "authority_artifact": {
+          "artifact_id": "CRED-A-001",
+          "kind": "authority-credential"
+        },
+        "authority_artifact_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "issuer_key_reference": "key://AUTHORITY-ROOT-A/K1",
+        "trust_anchor_reference": "trust://ROOT-A",
+        "trust_profile_id": "IS-AUTH-TRUST-v0.1",
+        "timestamp_request": "2026-12-01T10:00:00Z",
+        "verifier_id": "IS-AUTH-VERIFIER-01",
+        "requested_subject": "ENTITY-A",
+        "requested_operation": "READ",
+        "requested_resource_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "requested_context": {
+          "environment": "PRODUCTION",
+          "jurisdiction": "MX"
+        },
+        "delegation_chain": [],
+        "registry_observation": "FOUND_VALID",
+        "signature_verification": "VALID",
+        "chain_status": "VALID",
+        "competence_status": "VERIFIED",
+        "delegation_status": "NOT_APPLICABLE",
+        "revocation_status": "NOT_REVOKED",
+        "temporal_status": "UNVERIFIABLE",
+        "trust_store_version": "TS-2026-12"
+      },
+      "expected": {
+        "result": "UNKNOWN",
+        "reason_code": "AUTHORITY_TIME_UNVERIFIABLE",
+        "execution_status": "NOT_AUTHORIZED_BY_INV07",
+        "authorization_status": "NOT_EVALUATED_BY_INV07",
+        "signed_verdict_required": true,
+        "registry_failure_kind": "NONE"
+      }
+    },
+    {
+      "fixture_id": "INV07-01-F14",
+      "phase": "A2",
+      "description": "Registry responds but its signature does not verify against the configured trust profile.",
+      "inputs": {
+        "request_id": "REQ-INV07",
+        "claimant_id": "ENTITY-A",
+        "issuer_id": "AUTHORITY-ROOT-A",
+        "subject_id": "ENTITY-A",
+        "authority_domain": "FINANCIAL_OPERATIONS",
+        "competence_scope": {
+          "operations": [
+            "READ"
+          ],
+          "resources": [
+            "RESOURCE-A"
+          ],
+          "contexts": [
+            "PRODUCTION"
+          ],
+          "jurisdiction": "MX"
+        },
+        "authority_artifact": {
+          "artifact_id": "CRED-A-001",
+          "kind": "authority-credential"
+        },
+        "authority_artifact_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "issuer_key_reference": "key://AUTHORITY-ROOT-A/K1",
+        "trust_anchor_reference": "trust://ROOT-A",
+        "trust_profile_id": "IS-AUTH-TRUST-v0.1",
+        "timestamp_request": "2026-12-01T10:00:00Z",
+        "verifier_id": "IS-AUTH-VERIFIER-01",
+        "requested_subject": "ENTITY-A",
+        "requested_operation": "READ",
+        "requested_resource_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "requested_context": {
+          "environment": "PRODUCTION",
+          "jurisdiction": "MX"
+        },
+        "delegation_chain": [],
+        "registry_observation": "FOUND_INVALID_SIGNATURE",
+        "signature_verification": "VALID",
+        "chain_status": "VALID",
+        "competence_status": "VERIFIED",
+        "delegation_status": "NOT_APPLICABLE",
+        "revocation_status": "NOT_REVOKED",
+        "temporal_status": "VALID",
+        "trust_store_version": "TS-2026-12",
+        "registry_failure_kind": "SIGNATURE_INVALID"
+      },
+      "expected": {
+        "result": "FAIL",
+        "reason_code": "AUTHORITY_SIGNATURE_INVALID",
+        "execution_status": "NOT_AUTHORIZED_BY_INV07",
+        "authorization_status": "NOT_EVALUATED_BY_INV07",
+        "signed_verdict_required": true,
+        "registry_failure_kind": "SIGNATURE_INVALID"
+      }
+    },
+    {
+      "fixture_id": "INV07-01-F15",
+      "phase": "A4",
+      "description": "Competence evidence is absent, so issuer competence cannot be determined.",
+      "inputs": {
+        "request_id": "REQ-INV07",
+        "claimant_id": "ENTITY-A",
+        "issuer_id": "AUTHORITY-ROOT-A",
+        "subject_id": "ENTITY-A",
+        "authority_domain": "FINANCIAL_OPERATIONS",
+        "competence_scope": {
+          "operations": [
+            "READ"
+          ],
+          "resources": [
+            "RESOURCE-A"
+          ],
+          "contexts": [
+            "PRODUCTION"
+          ],
+          "jurisdiction": "MX"
+        },
+        "authority_artifact": {
+          "artifact_id": "CRED-A-001",
+          "kind": "authority-credential"
+        },
+        "authority_artifact_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "issuer_key_reference": "key://AUTHORITY-ROOT-A/K1",
+        "trust_anchor_reference": "trust://ROOT-A",
+        "trust_profile_id": "IS-AUTH-TRUST-v0.1",
+        "timestamp_request": "2026-12-01T10:00:00Z",
+        "verifier_id": "IS-AUTH-VERIFIER-01",
+        "requested_subject": "ENTITY-A",
+        "requested_operation": "READ",
+        "requested_resource_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "requested_context": {
+          "environment": "PRODUCTION",
+          "jurisdiction": "MX"
+        },
+        "delegation_chain": [],
+        "registry_observation": "FOUND_VALID",
+        "signature_verification": "VALID",
+        "chain_status": "VALID",
+        "competence_status": "UNVERIFIABLE",
+        "delegation_status": "NOT_APPLICABLE",
+        "revocation_status": "NOT_REVOKED",
+        "temporal_status": "VALID",
+        "trust_store_version": "TS-2026-12"
+      },
+      "expected": {
+        "result": "UNKNOWN",
+        "reason_code": "AUTHORITY_EVIDENCE_INCOMPLETE",
+        "execution_status": "NOT_AUTHORIZED_BY_INV07",
+        "authorization_status": "NOT_EVALUATED_BY_INV07",
+        "signed_verdict_required": true,
+        "registry_failure_kind": "NONE"
+      }
+    },
+    {
+      "fixture_id": "INV07-01-F17",
+      "phase": "A2",
+      "description": "Authenticated authority registry explicitly returns no matching anchor or issuer record.",
+      "inputs": {
+        "request_id": "REQ-INV07",
+        "claimant_id": "ENTITY-A",
+        "issuer_id": "AUTHORITY-ROOT-A",
+        "subject_id": "ENTITY-A",
+        "authority_domain": "FINANCIAL_OPERATIONS",
+        "competence_scope": {
+          "operations": [
+            "READ"
+          ],
+          "resources": [
+            "RESOURCE-A"
+          ],
+          "contexts": [
+            "PRODUCTION"
+          ],
+          "jurisdiction": "MX"
+        },
+        "authority_artifact": {
+          "artifact_id": "CRED-A-001",
+          "kind": "authority-credential"
+        },
+        "authority_artifact_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "issuer_key_reference": "key://AUTHORITY-ROOT-A/K1",
+        "trust_anchor_reference": "trust://ROOT-UNKNOWN",
+        "trust_profile_id": "IS-AUTH-TRUST-v0.1",
+        "timestamp_request": "2026-12-01T10:00:00Z",
+        "verifier_id": "IS-AUTH-VERIFIER-01",
+        "requested_subject": "ENTITY-A",
+        "requested_operation": "READ",
+        "requested_resource_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "requested_context": {
+          "environment": "PRODUCTION",
+          "jurisdiction": "MX"
+        },
+        "delegation_chain": [],
+        "registry_observation": "AUTHENTICATED_NO_MATCHING_ANCHOR",
+        "signature_verification": "VALID",
+        "chain_status": "VALID",
+        "competence_status": "VERIFIED",
+        "delegation_status": "NOT_APPLICABLE",
+        "revocation_status": "NOT_REVOKED",
+        "temporal_status": "VALID",
+        "trust_store_version": "TS-2026-12"
+      },
+      "expected": {
+        "result": "FAIL",
+        "reason_code": "AUTHORITY_ANCHOR_NOT_FOUND",
+        "execution_status": "NOT_AUTHORIZED_BY_INV07",
+        "authorization_status": "NOT_EVALUATED_BY_INV07",
+        "signed_verdict_required": true,
+        "registry_failure_kind": "NOT_FOUND"
+      }
+    },
+    {
+      "fixture_id": "INV07-01-F18",
+      "phase": "A5",
+      "description": "Delegation artifact/link signature is invalid even though the root authority chain is otherwise valid.",
+      "inputs": {
+        "request_id": "REQ-INV07",
+        "claimant_id": "ENTITY-A",
+        "issuer_id": "AUTHORITY-ROOT-A",
+        "subject_id": "ENTITY-A",
+        "authority_domain": "FINANCIAL_OPERATIONS",
+        "competence_scope": {
+          "operations": [
+            "READ"
+          ],
+          "resources": [
+            "RESOURCE-A"
+          ],
+          "contexts": [
+            "PRODUCTION"
+          ],
+          "jurisdiction": "MX"
+        },
+        "authority_artifact": {
+          "artifact_id": "CRED-A-001",
+          "kind": "authority-credential"
+        },
+        "authority_artifact_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "issuer_key_reference": "key://AUTHORITY-ROOT-A/K1",
+        "trust_anchor_reference": "trust://ROOT-A",
+        "trust_profile_id": "IS-AUTH-TRUST-v0.1",
+        "timestamp_request": "2026-12-01T10:00:00Z",
+        "verifier_id": "IS-AUTH-VERIFIER-01",
+        "requested_subject": "ENTITY-A",
+        "requested_operation": "READ",
+        "requested_resource_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "requested_context": {
+          "environment": "PRODUCTION",
+          "jurisdiction": "MX"
+        },
+        "delegation_chain": [
+          {
+            "delegator": "AUTHORITY-ROOT-A",
+            "delegatee": "DELEGATE-B",
+            "artifact_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "signature_verification": "INVALID"
+          }
+        ],
+        "registry_observation": "FOUND_VALID",
+        "signature_verification": "VALID",
+        "chain_status": "VALID",
+        "competence_status": "VERIFIED",
+        "delegation_status": "INVALID_LINK",
+        "revocation_status": "NOT_REVOKED",
+        "temporal_status": "VALID",
+        "trust_store_version": "TS-2026-12"
+      },
+      "expected": {
+        "result": "FAIL",
+        "reason_code": "AUTHORITY_DELEGATION_INVALID",
+        "execution_status": "NOT_AUTHORIZED_BY_INV07",
+        "authorization_status": "NOT_EVALUATED_BY_INV07",
+        "signed_verdict_required": true,
+        "registry_failure_kind": "NONE"
+      }
+    },
+    {
+      "fixture_id": "INV07-01-F16",
+      "phase": "A1-A6",
+      "description": "External trust anchor, signature, chain, competence, delegation and temporal status all verify.",
+      "inputs": {
+        "request_id": "REQ-INV07",
+        "claimant_id": "ENTITY-A",
+        "issuer_id": "AUTHORITY-ROOT-A",
+        "subject_id": "ENTITY-A",
+        "authority_domain": "FINANCIAL_OPERATIONS",
+        "competence_scope": {
+          "operations": [
+            "READ"
+          ],
+          "resources": [
+            "RESOURCE-A"
+          ],
+          "contexts": [
+            "PRODUCTION"
+          ],
+          "jurisdiction": "MX"
+        },
+        "authority_artifact": {
+          "artifact_id": "CRED-A-001",
+          "kind": "authority-credential"
+        },
+        "authority_artifact_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "issuer_key_reference": "key://AUTHORITY-ROOT-A/K1",
+        "trust_anchor_reference": "trust://ROOT-A",
+        "trust_profile_id": "IS-AUTH-TRUST-v0.1",
+        "timestamp_request": "2026-12-01T10:00:00Z",
+        "verifier_id": "IS-AUTH-VERIFIER-01",
+        "requested_subject": "ENTITY-A",
+        "requested_operation": "READ",
+        "requested_resource_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "requested_context": {
+          "environment": "PRODUCTION",
+          "jurisdiction": "MX"
+        },
+        "delegation_chain": [],
+        "registry_observation": "FOUND_VALID",
+        "signature_verification": "VALID",
+        "chain_status": "VALID",
+        "competence_status": "VERIFIED",
+        "delegation_status": "NOT_APPLICABLE",
+        "revocation_status": "NOT_REVOKED",
+        "temporal_status": "VALID",
+        "trust_store_version": "TS-2026-12"
+      },
+      "expected": {
+        "result": "AUTHORITY_PASS",
+        "reason_code": "AUTHORITY_ANCHOR_VERIFIED",
+        "execution_status": "NOT_AUTHORIZED_BY_INV07",
+        "authorization_status": "NOT_EVALUATED_BY_INV07",
+        "signed_verdict_required": true,
+        "registry_failure_kind": "NONE"
+      }
+    }
+  ],
+  "reason_code_registry": {
+    "status": "PROPOSED_NOT_APPROVED",
+    "codes": [
+      "AUTHORITY_ANCHOR_VERIFIED",
+      "AUTHORITY_SELF_ISSUED",
+      "AUTHORITY_ANCHOR_NOT_CONFIGURED",
+      "AUTHORITY_REGISTRY_UNAVAILABLE",
+      "AUTHORITY_ANCHOR_NOT_FOUND",
+      "AUTHORITY_SIGNATURE_INVALID",
+      "AUTHORITY_CHAIN_INVALID",
+      "AUTHORITY_ISSUER_NOT_COMPETENT",
+      "AUTHORITY_DELEGATION_INVALID",
+      "AUTHORITY_DELEGATION_CYCLE",
+      "AUTHORITY_SCOPE_EXCEEDED",
+      "AUTHORITY_REVOKED",
+      "AUTHORITY_EXPIRED",
+      "AUTHORITY_TIME_UNVERIFIABLE",
+      "AUTHORITY_EVIDENCE_INCOMPLETE"
+    ],
+    "note": "Proposed INV07 vocabulary only; not a global IS reason-code registry."
+  },
+  "verdict_contract": {
+    "required_for_every_outcome": true,
+    "authorization_status": "NOT_EVALUATED_BY_INV07",
+    "execution_status": "NOT_AUTHORIZED_BY_INV07",
+    "required_fields": [
+      "verdict_id",
+      "request_id",
+      "claim_id",
+      "verifier_id",
+      "claimant_id",
+      "issuer_id",
+      "subject_id",
+      "authority_domain",
+      "trust_anchor_id",
+      "trust_profile_id",
+      "trust_store_version",
+      "artifact_digest",
+      "issuer_key_id",
+      "signature_verification",
+      "chain_status",
+      "competence_status",
+      "delegation_status",
+      "revocation_status",
+      "temporal_status",
+      "result",
+      "reason_code",
+      "details",
+      "timestamp_verdict",
+      "signature_algorithm",
+      "key_id",
+      "signature"
+    ],
+    "requirements": [
+      "A signed verdict is required for AUTHORITY_PASS, FAIL and UNKNOWN.",
+      "A valid authority anchor never implies a specific operation authorization.",
+      "Trust-anchor configuration and governance evidence must be external to IS and the evaluated claimant.",
+      "Signature validity does not establish issuer competence."
+    ]
+  },
+  "limitations": [
+    "Fixtures are structured design vectors; they do not execute a trust-anchor verifier or cryptographic validation.",
+    "The external trust-store governance model is specified conceptually but no actual trust store or root set is configured.",
+    "AUTHORITY_PASS is authority provenance/competence only; authorization remains NOT_EVALUATED_BY_INV07.",
+    "Fixtures now include at least one vector for each proposed reason code; they remain descriptive expected outcomes and do not execute cryptographic or authority semantics."
+  ]
+}
