@@ -5,18 +5,18 @@ on:
     paths:
       - "conformance/IS-001/v0.1/**"
       - "conformance/IS-001/INV08/**"
-      - "tests/test_inv08_spec.py"
-      - "conformance/IS-001/INV08/**"
-      - "tests/test_inv08_spec.py"
       - "tools/validate_fixtures.py"
       - "tests/test_validate_fixtures.py"
+      - "tests/test_inv08_spec.py"
       - ".github/workflows/is001-fixtures.yml"
   push:
     branches: [main]
     paths:
       - "conformance/IS-001/v0.1/**"
+      - "conformance/IS-001/INV08/**"
       - "tools/validate_fixtures.py"
       - "tests/test_validate_fixtures.py"
+      - "tests/test_inv08_spec.py"
       - ".github/workflows/is001-fixtures.yml"
 
 permissions:
