@@ -1,0 +1,22 @@
+# IS-001 — Agent Recovery Inbox
+
+Material recibido de agentes externos para análisis histórico. Estas piezas se preservan separadas y en su estado documental; no constituyen evidencia técnica verificada ni especificación normativa de IS.
+
+## Piezas recibidas
+
+1. [Investigador Forense — reporte base H-01 a H-05](01-investigador-forense-H01-H05.md)
+   - ATANOR Ω₀, StarkCore conceptual, override, caso externo Lean/retículas y morfología de patrones.
+2. [Investigador Forense — addendum re-pull H-06 a H-09](02-investigador-forense-addendum-H06-H09.md)
+   - Evidence Graph, firma de estado S_t/I_A, SYNC_PROTOCOL/StarkCore Cosmos y hallazgo negativo sobre permisos.
+
+## Reglas de tratamiento
+
+- Preservar cada respuesta de agente como pieza independiente.
+- No elevar IMPLEMENTED_UNVERIFIED a IMPLEMENTED_AND_TESTED.
+- Los resultados de chat no equivalen a ejecución reproducible.
+- Buscar fuentes primarias: repositorios, commits, blobs, tests, logs y documentos originales.
+- Registrar contradicciones, límites y hallazgos negativos.
+- No fusionar conceptos de proyectos distintos bajo la etiqueta IS sin decisión explícita.
+- Mantener trazabilidad de agente, fecha declarada, alcance y limitaciones.
+
+**Criterio:** NO EVIDENCE → NO ACCEPTANCE.
