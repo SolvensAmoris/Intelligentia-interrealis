@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "IS-001 fixture",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "domain",
+    "setup",
+    "input",
+    "expected",
+    "must_not",
+    "invariant"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^ISF-[0-9]{3}$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "domain": {
+      "type": "string"
+    },
+    "setup": {
+      "type": "string"
+    },
+    "input": {
+      "type": "object"
+    },
+    "expected": {
+      "type": "object"
+    },
+    "must_not": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "invariant": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
