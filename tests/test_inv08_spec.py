@@ -74,6 +74,14 @@ class Inv08SpecificationTests(unittest.TestCase):
         self.assertEqual(item["expected"]["execution_gate_action"], "NOT_DECIDED_BY_INV08")
         self.assertFalse(item["expected"]["execution_continued"])
 
+    def test_reason_codes_are_explicitly_provisional(self):
+        registry = self.spec["reason_code_registry"]
+        self.assertEqual(registry["status"], "PROPOSED_NOT_APPROVED")
+        self.assertEqual(set(registry["codes"]), {
+            "POLICY_CONTENT_DIGEST_MISMATCH", "VERSION_DIGEST_CONFLICT",
+            "DECLARED_LOADED_MISMATCH", "EVALUATION_CONTEXT_STALE",
+        })
+
     def test_signed_audit_envelope_is_required_for_all_cases(self):
         contract = self.spec["signed_envelope_contract"]
         self.assertTrue(contract["required_for_every_outcome"])
