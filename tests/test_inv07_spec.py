@@ -16,7 +16,7 @@ class Inv07SpecificationTests(unittest.TestCase):
         self.assertIs(self.spec["executed"], False)
         self.assertIs(self.spec["validated"], False)
 
-    def test_sixteen_unique_fixtures(self):
+    def test_eighteen_unique_fixtures(self):
         self.assertEqual(len(self.fixtures), 18)
         self.assertEqual(len(self.spec["fixtures"]), 18)
 
