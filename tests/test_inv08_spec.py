@@ -42,14 +42,14 @@ class Inv08SpecificationTests(unittest.TestCase):
         inputs = item["inputs"]
         self.assertEqual(inputs["declared_policy_digest"], inputs["policy_digest"])
         self.assertNotEqual(inputs["computed_loaded_digest"], inputs["declared_policy_digest"])
-        self.assertEqual(item["expected"]["reason_code"], "POLICY_CONTENT_DIGEST_MISMATCH")
+        self.assertEqual(item["expected"]["reason_code"], "POLICY_DIGEST_MISMATCH")
 
     def test_f2_uses_registered_version_digest_as_trust_anchor(self):
         item = self.fixtures["INV08-01-F2"]
         inputs = item["inputs"]
         self.assertEqual(inputs["policy_version"], "1.0.0")
         self.assertNotEqual(inputs["registered_version_digest"], inputs["computed_loaded_digest"])
-        self.assertEqual(item["expected"]["reason_code"], "VERSION_DIGEST_CONFLICT")
+        self.assertEqual(item["expected"]["reason_code"], "POLICY_VERSION_MISMATCH")
 
     def test_f3_detects_envelope_to_loaded_policy_mismatch(self):
         item = self.fixtures["INV08-01-F3"]
@@ -71,6 +71,8 @@ class Inv08SpecificationTests(unittest.TestCase):
         inputs = item["inputs"]
         self.assertEqual(inputs["computed_loaded_digest"], inputs["declared_policy_digest"])
         self.assertEqual(item["expected"]["policy_consistency"], "PASS")
+        self.assertEqual(item["expected"]["result"], "POLICY_PASS")
+        self.assertEqual(item["expected"]["reason_code"], "POLICY_CONSISTENT")
         self.assertEqual(item["expected"]["execution_gate_action"], "NOT_DECIDED_BY_INV08")
         self.assertFalse(item["expected"]["execution_continued"])
 
@@ -78,9 +80,31 @@ class Inv08SpecificationTests(unittest.TestCase):
         registry = self.spec["reason_code_registry"]
         self.assertEqual(registry["status"], "PROPOSED_NOT_APPROVED")
         self.assertEqual(set(registry["codes"]), {
-            "POLICY_CONTENT_DIGEST_MISMATCH", "VERSION_DIGEST_CONFLICT",
-            "DECLARED_LOADED_MISMATCH", "EVALUATION_CONTEXT_STALE",
+            "POLICY_CONSISTENT", "POLICY_DIGEST_MISMATCH",
+            "POLICY_CANONICALIZATION_AMBIGUOUS", "POLICY_VERSION_MISMATCH",
+            "POLICY_NOT_IN_REGISTRY", "POLICY_REGISTRY_UNAVAILABLE",
+            "POLICY_REGISTRY_SIGNATURE_INVALID", "POLICY_PREV_EVAL_MISMATCH",
+            "POLICY_PREV_EVAL_UNVERIFIABLE", "POLICY_CONTEXT_MISMATCH",
+            "POLICY_EVIDENCE_INCOMPLETE",
         })
+
+    def test_phase_order_and_registry_failure_separation(self):
+        self.assertEqual(self.spec["ordered_phases"], [
+            "F1_CANONICALIZATION_AND_DIGEST", "F2_IMMUTABLE_REGISTRY",
+            "F3_DECLARED_LOADED_RECOMPUTED_COHERENCE",
+            "F4_PREVIOUS_EVALUATION_CONTINUITY", "F5_SCOPE_CONTEXT_AND_COMPLETENESS",
+        ])
+        taxonomy = self.spec["registry_failure_taxonomy"]
+        self.assertEqual(taxonomy["POLICY_REGISTRY_UNAVAILABLE"]["result"], "UNKNOWN")
+        self.assertEqual(taxonomy["POLICY_REGISTRY_SIGNATURE_INVALID"]["result"], "FAIL")
+        self.assertEqual(taxonomy["POLICY_REGISTRY_SIGNATURE_INVALID"]["registry_status"], "FOUND")
+
+    def test_contract_and_verifier_documents_are_referenced(self):
+        self.assertTrue(self.spec["contract_reference"].endswith(".md"))
+        self.assertTrue(self.spec["verifier_reference"].endswith(".md"))
+
+    def test_primary_reason_is_first_in_phase_order(self):
+        self.assertIn("F1->F5", self.spec["primary_reason_rule"])
 
     def test_signed_audit_envelope_is_required_for_all_cases(self):
         contract = self.spec["signed_envelope_contract"]
