@@ -64,7 +64,8 @@
         "evaluated_policy_content": {
           "policy_id": "POL-A",
           "rules": {
-            "minimum_score": 0.7
+            "minimum_score": 0.7,
+            "require_secondary_check": true
           }
         },
         "loaded_policy_content": {
