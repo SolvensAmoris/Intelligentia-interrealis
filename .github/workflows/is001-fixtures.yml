@@ -1,4 +1,5 @@
 name: IS-001 fixture structure validation
+# INV08 policy-mutation specification consistency coverage
 
 on:
   pull_request:
