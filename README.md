@@ -64,7 +64,19 @@ La evaluación debe distinguir, como mínimo:
 
 - **PASS:** las condiciones declaradas fueron satisfechas dentro del alcance comprobado.
 - **FAIL:** existe evidencia suficiente de incumplimiento de una condición obligatoria.
-- **UNKNOWN:** no hay evidencia suficiente, existe ambigüedad o una verificación no pudo completarse.
+- **UNKNOWN:** no es posible determinar PASS o FAIL con la evidencia, el alcance y las condiciones disponibles. UNKNOWN nunca se interpreta como aceptación.
+
+UNKNOWN es un resultado de evaluación; sus causas deben registrarse mediante códigos de razón diferenciados. Como mínimo:
+
+- **EVIDENCE_INSUFFICIENT:** la evidencia disponible no alcanza el umbral definido para decidir.
+- **EVIDENCE_PENDING:** una fuente, medición o verificación requerida todavía no está disponible o no ha concluido.
+- **SCOPE_NOT_COVERED:** el objeto, periodo, dominio, condición o relación queda fuera del alcance declarado. No significa que falte evidencia dentro del alcance; significa que la evaluación no cubrió ese aspecto.
+- **DEPENDENCY_UNRESOLVED:** existe una dependencia, procedencia o referencia necesaria que no pudo resolverse.
+- **VERIFICATION_INCOMPLETE:** el procedimiento requerido no terminó o no pudo ejecutarse de forma concluyente.
+
+Los códigos anteriores describen causas distintas y no deben colapsarse en un único estado operativo. Cada registro debe incluir alcance evaluado, aspecto no cubierto, evidencia faltante o pendiente, responsable/fuente esperada cuando se conozca y condición de reevaluación. Si la causa no puede determinarse, se conserva UNKNOWN con razón explícita `UNCLASSIFIED`; nunca se infiere PASS.
+
+**DEAD_END / EXPLORED_NO_RESULT no son subtipos de UNKNOWN.** Describen el resultado de un proceso de exploración bajo condiciones, entradas y presupuesto registrados: un camino explorado no produjo resultado. No demuestran imposibilidad, falsedad ni agotamiento global del espacio de búsqueda. Un dead end puede coexistir con UNKNOWN, pero no lo sustituye ni lo resuelve.
 
 Ningún resultado equivale automáticamente a autorización. Una operación solo podrá continuar cuando, además de superar las verificaciones aplicables, exista una autorización externa válida, vigente y correspondiente a esa operación y contexto.
 
@@ -88,15 +100,21 @@ La serialización, los campos obligatorios, la gestión de claves, la revocació
 
 ## 6. Reglas del grafo
 
-El grafo de evaluación deberá:
+El modelo de grafo deberá:
 - declarar tipos de nodo y arista mediante un esquema versionado;
 - preservar relaciones, orden y dependencias en su representación canonicalizada;
-- rechazar ciclos cuando el modelo requiera un DAG;
+- distinguir los planos de exploración/iteración, estado/temporalidad, procedencia, justificación, autoridad/delegación y ejecución;
 - identificar nodos sin evidencia o con dependencias no resueltas;
 - impedir que una dependencia omitida se interprete como verificada;
-- permitir reproducir la evaluación a partir de entradas y versiones identificadas.
+- permitir reproducir la evaluación a partir de entradas, proyecciones y versiones identificadas.
 
-La canonicalización deberá ser determinista y cubrir la estructura completa, no solo los atributos aislados de cada nodo. El algoritmo y sus vectores de prueba se decidirán en una especificación posterior.
+**La aciclicidad no es un requisito global para todo el grafo.** Los ciclos pueden ser legítimos en planos de exploración, retroalimentación o transición de estado, siempre que tengan límites de iteración/presupuesto, condición de terminación y registro de intentos. Un `DEAD_END` de exploración no acredita imposibilidad.
+
+El requisito estricto de aciclicidad se aplica a las proyecciones decision-relevant de **justificación** y **autoridad/delegación** cuando el modelo exige una cadena no circular para sostener `VERIFIED` o `AUTHORIZE`. La detección se realiza sobre el subgrafo tipado y relevante para la decisión, incluyendo componentes fuertemente conexas y self-loops. Detectar un ciclo no invalida automáticamente el sistema: invalida el uso de ese ciclo como soporte independiente. Una ruta externa solo puede romper la circularidad si satisface por separado los criterios de pertinencia, independencia epistémica y, cuando corresponda, competencia autorizadora. Independencia de evidencia y autoridad para autorizar son propiedades distintas.
+
+Los ciclos en el subgrafo de justificación impiden `VERIFIED` cuando la proposición requerida carece de una ruta de soporte no circular que satisfaga la regla declarada. Los ciclos en la cadena de autoridad impiden `AUTHORIZE` cuando la competencia o delegación depende de esa circularidad o no puede resolverse hasta un ancla de confianza configurada. Si la proyección, las dependencias o la detección no pueden resolverse, el resultado es UNKNOWN/INDETERMINATE, no una presunción de aciclicidad.
+
+La canonicalización deberá ser determinista y cubrir la estructura completa, incluidos tipos de arista, proyecciones y dependencias, no solo los atributos aislados de cada nodo. El algoritmo y sus vectores de prueba se decidirán en una especificación posterior.
 
 ## 7. Límite de ejecución
 
@@ -133,13 +151,17 @@ Estas preguntas deben resolverse antes de congelar interfaces o seleccionar algo
 ## 10. Criterio de aceptación de IS-001
 
 La especificación fundacional solo podrá considerarse aceptada cuando:
-- los términos y límites no sean contradictorios;
-- cada invariante tenga una consecuencia observable y una prueba propuesta;
-- los estados PASS, FAIL y UNKNOWN tengan semántica no ambigua;
-- la autoridad externa no pueda ser fabricada por el evaluador;
-- el objeto firmado vincule la decisión completa con su contexto;
-- el borde de ejecución pueda rechazar decisiones inválidas, vencidas o fuera de alcance;
+- los términos, tipos de relación, planos de grafo y límites no sean contradictorios;
+- cada invariante tenga una consecuencia observable, una condición de fallo y al menos una prueba adversarial propuesta;
+- PASS, FAIL y UNKNOWN tengan semántica no ambigua y UNKNOWN tenga códigos de razón que distingan insuficiencia/pendencia de evidencia, alcance no cubierto, dependencia no resuelta y verificación incompleta;
+- DEAD_END / EXPLORED_NO_RESULT permanezca diferenciado de los resultados epistémicos y no se interprete como imposibilidad;
+- la política de ciclos especifique en qué proyección aplica la aciclicidad estricta y no bloquee ciclos operativos acotados ajenos a la justificación/autorización;
+- la autoridad externa no pueda ser fabricada por el evaluador y la independencia epistémica no se infiera de una firma, timestamp o separación topológica;
+- el objeto firmado vincule la decisión completa con su contexto, alcance, reglas, evidencia y estado de autoridad;
+- el borde de ejecución pueda rechazar decisiones inválidas, vencidas, revocadas, obsoletas o fuera de alcance;
 - las dependencias y evidencias omitidas no produzcan aceptación;
 - los riesgos y preguntas abiertas permanezcan explícitos.
+
+La aceptación deberá demostrarse mediante una matriz de trazabilidad que vincule cada invariante con: (a) su regla normativa, (b) el comportamiento observable esperado, (c) al menos un caso positivo y uno adversarial cuando aplique, (d) la evidencia de ejecución de las pruebas, y (e) los límites conocidos. La validación estructural de documentos/fixtures no satisface por sí sola este criterio.
 
 **Este documento es el punto de partida de la investigación y construcción de IS. No constituye una certificación, una implementación funcional ni una afirmación de seguridad demostrada.**
