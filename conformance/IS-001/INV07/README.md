@@ -10,7 +10,7 @@ This package specifies adversarial and positive-control cases for external autho
 
 - `IS-001-CONTRACT-AUTHORITY-ANCHOR-v0.1-draft.md`: input and verdict contract, externality criteria, phases A1–A6 and cross-field invariants.
 - `IS-001-VERIFIER-AUTHORITY-ANCHOR-v0.1-draft.md`: verifier role, trust model, delegation invariants, fail-closed behavior and adversarial test requirements.
-- `IS-001-TEST-INV07-01.json`: 16 independent design fixtures.
+- `IS-001-TEST-INV07-01.json`: 18 independent design fixtures.
 
 ## Fixture coverage
 
