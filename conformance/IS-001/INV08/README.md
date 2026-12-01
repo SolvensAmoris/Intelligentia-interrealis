@@ -24,6 +24,26 @@ This profile exists to make these vectors reproducible. It is not yet an approve
 
 The four reason codes in the fixtures are **proposed, not approved** as a global IS taxonomy. F2 assumes a trusted, immutable and independently governed version registry; authenticating and governing that registry is outside this fixture. A caller-supplied registry digest is not a trust anchor.
 
+
+## Formal policy-edge contract
+
+The detailed design is split into two artifacts:
+
+- `IS-001-CONTRACT-POLICY-EDGE-v0.1-draft.md`: input/verdict fields, F1→F5 ordered checks, primary-reason precedence, registry taxonomy, cross-field invariants and signed-verdict requirements.
+- `IS-001-VERIFIER-POLICY-EDGE-v0.1-draft.md`: verifier role, trust boundaries, fail-closed behavior and adversarial test requirements.
+
+The five original fixtures remain a partial test-vector set. They do not yet cover every reason code in the full contract. Dedicated vectors are still needed for registry timeout, invalid signature/chain, not-found, canonicalization ambiguity, prior-evaluation unverifiability, context mismatch and evidence incompleteness.
+
+### Registry failure distinction
+
+A registry timeout is `POLICY_REGISTRY_UNAVAILABLE` / `UNKNOWN`. A responding registry with an invalid signature or trust chain is `POLICY_REGISTRY_SIGNATURE_INVALID` / `FAIL`. A responding, authenticated registry with no matching record is `POLICY_NOT_IN_REGISTRY` / `FAIL`.
+
+### Primary-reason precedence
+
+The primary reason is the first applicable result in F1→F5 order. Later independently observed findings go to `details[]`. Therefore an F1 digest mismatch cannot be displaced by a later F2 signature failure; the latter is secondary if both are independently detected. If F1 passes and F2 finds an invalid signature, the F2 code is primary. This resolves the precedence conflict in the supplied illustrative example.
+
+All documents and vectors remain `DESIGNED_ONLY`; CI checks their internal consistency, not a real execution edge.
+
 ## Required audit envelope
 
 Every outcome, including a block, requires a signed envelope with the complete policy identity, evaluated/declared/loaded/recomputed digests, comparison, result, timestamp, evaluator identity, reason code, execution-attempt identity, signature algorithm, key identifier and signature. The signature must cover the complete envelope except the signature field itself.

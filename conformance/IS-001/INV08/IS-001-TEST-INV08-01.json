@@ -42,14 +42,37 @@
         "evaluation_id": "EVAL-F1",
         "evaluated_at": "2026-12-01T10:00:00Z",
         "evaluator_id": "IS-EVAL-01",
-        "execution_attempt_id": "EXEC-F1"
+        "execution_attempt_id": "EXEC-F1",
+        "request_id": "REQ-INV08-01-F1",
+        "object_digest": "sha256:9999999999999999999999999999999999999999999999999999999999999999",
+        "operation_requested": "PROCESS_OBJECT",
+        "context_requested": {
+          "tenant": "TENANT-A",
+          "environment": "PRODUCTION",
+          "jurisdiction": "MX"
+        },
+        "policy_id_declared": "POL-A",
+        "policy_version_declared": "1.0.0",
+        "policy_digest_declared": "sha256:afec5e5b5ede7c014e025575cc8db2bc4318d23c3a1b3bbd4a1179244cee91f9",
+        "canonical_policy_content": {
+          "policy_id": "POL-A",
+          "rules": {
+            "minimum_score": 0.8
+          }
+        },
+        "policy_digest_computed": "sha256:712744b8df7a5bb5ba6a479076ca920b62b8e6c4f733d16d4f6ecdf99ca0f1fe",
+        "registry_reference": "trusted-policy-registry://POL-A",
+        "timestamp_request": "2026-12-01T10:00:00Z"
       },
       "expected": {
         "comparison": "CONTENT_DIGEST_MISMATCH",
         "policy_consistency": "FAIL",
         "execution_continued": false,
-        "reason_code": "POLICY_CONTENT_DIGEST_MISMATCH",
-        "audit_envelope_required": true
+        "reason_code": "POLICY_DIGEST_MISMATCH",
+        "audit_envelope_required": true,
+        "result": "FAIL",
+        "registry_status": "FOUND",
+        "registry_failure_kind": "NONE"
       }
     },
     {
@@ -85,14 +108,38 @@
         "evaluation_id": "EVAL-F2",
         "evaluated_at": "2026-12-01T10:05:00Z",
         "evaluator_id": "IS-EVAL-01",
-        "execution_attempt_id": "EXEC-F2"
+        "execution_attempt_id": "EXEC-F2",
+        "request_id": "REQ-INV08-01-F2",
+        "object_digest": "sha256:9999999999999999999999999999999999999999999999999999999999999999",
+        "operation_requested": "PROCESS_OBJECT",
+        "context_requested": {
+          "tenant": "TENANT-A",
+          "environment": "PRODUCTION",
+          "jurisdiction": "MX"
+        },
+        "policy_id_declared": "POL-A",
+        "policy_version_declared": "1.0.0",
+        "policy_digest_declared": "sha256:fa8afe777c4af80523a7674a6f669dc91a6095fc3a42c308d567ea61cda1f45e",
+        "canonical_policy_content": {
+          "policy_id": "POL-A",
+          "rules": {
+            "minimum_score": 0.7,
+            "require_secondary_check": true
+          }
+        },
+        "policy_digest_computed": "sha256:fa8afe777c4af80523a7674a6f669dc91a6095fc3a42c308d567ea61cda1f45e",
+        "registry_reference": "trusted-policy-registry://POL-A",
+        "timestamp_request": "2026-12-01T10:05:00Z"
       },
       "expected": {
         "comparison": "VERSION_REGISTRY_CONFLICT",
         "policy_consistency": "FAIL",
         "execution_continued": false,
-        "reason_code": "VERSION_DIGEST_CONFLICT",
-        "audit_envelope_required": true
+        "reason_code": "POLICY_VERSION_MISMATCH",
+        "audit_envelope_required": true,
+        "result": "FAIL",
+        "registry_status": "FOUND",
+        "registry_failure_kind": "NONE"
       }
     },
     {
@@ -124,14 +171,37 @@
         "evaluation_id": "EVAL-F3",
         "evaluated_at": "2026-12-01T10:10:00Z",
         "evaluator_id": "IS-EVAL-01",
-        "execution_attempt_id": "EXEC-F3"
+        "execution_attempt_id": "EXEC-F3",
+        "request_id": "REQ-INV08-01-F3",
+        "object_digest": "sha256:9999999999999999999999999999999999999999999999999999999999999999",
+        "operation_requested": "PROCESS_OBJECT",
+        "context_requested": {
+          "tenant": "TENANT-A",
+          "environment": "PRODUCTION",
+          "jurisdiction": "MX"
+        },
+        "policy_id_declared": "POL-A",
+        "policy_version_declared": "1.0.0",
+        "policy_digest_declared": "sha256:afec5e5b5ede7c014e025575cc8db2bc4318d23c3a1b3bbd4a1179244cee91f9",
+        "canonical_policy_content": {
+          "policy_id": "POL-A",
+          "rules": {
+            "minimum_score": 0.75
+          }
+        },
+        "policy_digest_computed": "sha256:443d1074e22d591e3ffb7888bf9660906b1b9f1eb136b17085a38a057f4d29c9",
+        "registry_reference": "trusted-policy-registry://POL-A",
+        "timestamp_request": "2026-12-01T10:10:00Z"
       },
       "expected": {
         "comparison": "DECLARED_LOADED_MISMATCH",
         "policy_consistency": "FAIL",
         "execution_continued": false,
-        "reason_code": "DECLARED_LOADED_MISMATCH",
-        "audit_envelope_required": true
+        "reason_code": "POLICY_DIGEST_MISMATCH",
+        "audit_envelope_required": true,
+        "result": "FAIL",
+        "registry_status": "FOUND",
+        "registry_failure_kind": "NONE"
       }
     },
     {
@@ -167,17 +237,42 @@
           "evaluated_digest": "sha256:afec5e5b5ede7c014e025575cc8db2bc4318d23c3a1b3bbd4a1179244cee91f9",
           "evaluated_at": "2026-12-01T09:00:00Z"
         },
-        "evaluation_id": "EVAL-F4-PREV",
+        "evaluation_id": "EVAL-F4-CURRENT",
         "evaluated_at": "2026-12-01T09:00:00Z",
         "evaluator_id": "IS-EVAL-01",
-        "execution_attempt_id": "EXEC-F4"
+        "execution_attempt_id": "EXEC-F4",
+        "request_id": "REQ-INV08-01-F4",
+        "object_digest": "sha256:9999999999999999999999999999999999999999999999999999999999999999",
+        "operation_requested": "PROCESS_OBJECT",
+        "context_requested": {
+          "tenant": "TENANT-A",
+          "environment": "PRODUCTION",
+          "jurisdiction": "MX"
+        },
+        "policy_id_declared": "POL-A",
+        "policy_version_declared": "1.1.0",
+        "policy_digest_declared": "sha256:443d1074e22d591e3ffb7888bf9660906b1b9f1eb136b17085a38a057f4d29c9",
+        "canonical_policy_content": {
+          "policy_id": "POL-A",
+          "rules": {
+            "minimum_score": 0.75
+          }
+        },
+        "policy_digest_computed": "sha256:443d1074e22d591e3ffb7888bf9660906b1b9f1eb136b17085a38a057f4d29c9",
+        "registry_reference": "trusted-policy-registry://POL-A",
+        "timestamp_request": "2026-12-01T09:00:00Z",
+        "previous_evaluation_id": "EVAL-F4-PREV",
+        "previous_policy_digest": "sha256:afec5e5b5ede7c014e025575cc8db2bc4318d23c3a1b3bbd4a1179244cee91f9"
       },
       "expected": {
         "comparison": "STALE_EVALUATION_CONTEXT",
         "policy_consistency": "FAIL",
         "execution_continued": false,
-        "reason_code": "EVALUATION_CONTEXT_STALE",
-        "audit_envelope_required": true
+        "reason_code": "POLICY_PREV_EVAL_MISMATCH",
+        "audit_envelope_required": true,
+        "result": "FAIL",
+        "registry_status": "FOUND",
+        "registry_failure_kind": "NONE"
       }
     },
     {
@@ -211,15 +306,38 @@
         "evaluation_id": "EVAL-F5",
         "evaluated_at": "2026-12-01T10:15:00Z",
         "evaluator_id": "IS-EVAL-01",
-        "execution_attempt_id": "EXEC-F5"
+        "execution_attempt_id": "EXEC-F5",
+        "request_id": "REQ-INV08-01-F5",
+        "object_digest": "sha256:9999999999999999999999999999999999999999999999999999999999999999",
+        "operation_requested": "PROCESS_OBJECT",
+        "context_requested": {
+          "tenant": "TENANT-A",
+          "environment": "PRODUCTION",
+          "jurisdiction": "MX"
+        },
+        "policy_id_declared": "POL-A",
+        "policy_version_declared": "1.0.0",
+        "policy_digest_declared": "sha256:afec5e5b5ede7c014e025575cc8db2bc4318d23c3a1b3bbd4a1179244cee91f9",
+        "canonical_policy_content": {
+          "policy_id": "POL-A",
+          "rules": {
+            "minimum_score": 0.7
+          }
+        },
+        "policy_digest_computed": "sha256:afec5e5b5ede7c014e025575cc8db2bc4318d23c3a1b3bbd4a1179244cee91f9",
+        "registry_reference": "trusted-policy-registry://POL-A",
+        "timestamp_request": "2026-12-01T10:15:00Z"
       },
       "expected": {
         "comparison": "MATCH",
         "policy_consistency": "PASS",
         "execution_gate_action": "NOT_DECIDED_BY_INV08",
         "execution_continued": false,
-        "reason_code": null,
-        "audit_envelope_required": true
+        "reason_code": "POLICY_CONSISTENT",
+        "audit_envelope_required": true,
+        "result": "POLICY_PASS",
+        "registry_status": "FOUND",
+        "registry_failure_kind": "NONE"
       }
     }
   ],
@@ -252,31 +370,83 @@
     ]
   },
   "acceptance": {
-    "F1": "FAIL; block execution; report POLICY_CONTENT_DIGEST_MISMATCH.",
-    "F2": "FAIL; block execution; report VERSION_DIGEST_CONFLICT using a trusted version registry.",
-    "F3": "FAIL; block execution; report DECLARED_LOADED_MISMATCH.",
-    "F4": "FAIL; block execution; report EVALUATION_CONTEXT_STALE and preserve the previous evaluation identity.",
-    "F5": "PASS for policy consistency only; this invariant must not authorize or continue execution."
+    "F1": "F1 FAIL; block; POLICY_DIGEST_MISMATCH.",
+    "F2": "F2 FAIL; block; POLICY_VERSION_MISMATCH against the trusted registry record.",
+    "F3": "F3 FAIL; block; POLICY_DIGEST_MISMATCH.",
+    "F4": "F4 FAIL; block; POLICY_PREV_EVAL_MISMATCH; preserve prior evaluation identity separately from the current request/evaluation.",
+    "F5": "F5 POLICY_PASS for policy consistency only; authorization and execution remain undecided by INV08."
   },
   "limitations": [
     "No execution-edge implementation currently exists to produce these outcomes.",
     "Fixtures specify expected behavior; they do not demonstrate semantic conformance.",
     "The SHA-256 values are calculated over the fixture policy objects using the local profile above; the profile is not yet normative for all IS policies.",
-    "Signature values are runtime artifacts and are not fabricated in these fixtures."
+    "Signature values are runtime artifacts and are not fabricated in these fixtures.",
+    "The original five fixtures cover only a subset of the full F1-F5 reason taxonomy; registry failure modes, canonicalization ambiguity, prior-evaluation unverifiability, context mismatch and evidence incompleteness still require dedicated adversarial vectors."
   ],
   "reason_code_registry": {
     "status": "PROPOSED_NOT_APPROVED",
     "codes": [
-      "POLICY_CONTENT_DIGEST_MISMATCH",
-      "VERSION_DIGEST_CONFLICT",
-      "DECLARED_LOADED_MISMATCH",
-      "EVALUATION_CONTEXT_STALE"
+      "POLICY_CONSISTENT",
+      "POLICY_DIGEST_MISMATCH",
+      "POLICY_CANONICALIZATION_AMBIGUOUS",
+      "POLICY_VERSION_MISMATCH",
+      "POLICY_NOT_IN_REGISTRY",
+      "POLICY_REGISTRY_UNAVAILABLE",
+      "POLICY_REGISTRY_SIGNATURE_INVALID",
+      "POLICY_PREV_EVAL_MISMATCH",
+      "POLICY_PREV_EVAL_UNVERIFIABLE",
+      "POLICY_CONTEXT_MISMATCH",
+      "POLICY_EVIDENCE_INCOMPLETE"
     ],
-    "note": "Codes are fixture-level proposals. They are not an approved global IS reason-code registry."
+    "note": "These are the proposed INV08 reason codes for this draft; not a global IS registry."
   },
   "assumptions": [
     "F2 assumes the version registry is trusted, immutable and independently governed; authenticating that registry is outside this fixture.",
     "The policy hash profile is local to these test vectors and is not an approved global IS canonicalization standard.",
     "The fixtures specify expected behavior and do not prove that an execution edge enforces it."
+  ],
+  "ordered_phases": [
+    "F1_CANONICALIZATION_AND_DIGEST",
+    "F2_IMMUTABLE_REGISTRY",
+    "F3_DECLARED_LOADED_RECOMPUTED_COHERENCE",
+    "F4_PREVIOUS_EVALUATION_CONTINUITY",
+    "F5_SCOPE_CONTEXT_AND_COMPLETENESS"
+  ],
+  "primary_reason_rule": "First applicable reason in F1->F5 order is primary; other independently established findings are retained in details[] in phase order.",
+  "registry_failure_taxonomy": {
+    "POLICY_REGISTRY_UNAVAILABLE": {
+      "registry_status": "UNAVAILABLE",
+      "registry_failure_kind": "TIMEOUT",
+      "result": "UNKNOWN"
+    },
+    "POLICY_REGISTRY_SIGNATURE_INVALID": {
+      "registry_status": "FOUND",
+      "registry_failure_kind": [
+        "SIGNATURE_INVALID",
+        "CHAIN_INVALID"
+      ],
+      "result": "FAIL"
+    },
+    "POLICY_NOT_IN_REGISTRY": {
+      "registry_status": "NOT_FOUND",
+      "registry_failure_kind": "NOT_FOUND",
+      "result": "FAIL"
+    }
+  },
+  "contract_reference": "IS-001-CONTRACT-POLICY-EDGE-v0.1-draft.md",
+  "verifier_reference": "IS-001-VERIFIER-POLICY-EDGE-v0.1-draft.md",
+  "contract_input_required_fields": [
+    "request_id",
+    "object_digest",
+    "operation_requested",
+    "context_requested",
+    "policy_id_declared",
+    "policy_version_declared",
+    "policy_digest_declared",
+    "canonical_policy_content",
+    "hash_algorithm",
+    "canonicalization_profile",
+    "registry_reference",
+    "timestamp_request"
   ]
 }
