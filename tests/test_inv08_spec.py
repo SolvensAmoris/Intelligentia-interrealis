@@ -36,6 +36,7 @@ class Inv08SpecificationTests(unittest.TestCase):
             inputs = fixture["inputs"]
             self.assertEqual(digest_policy(inputs["evaluated_policy_content"]), inputs["evaluated_digest"])
             self.assertEqual(digest_policy(inputs["loaded_policy_content"]), inputs["computed_loaded_digest"])
+            self.assertEqual(digest_policy(inputs["canonical_policy_content"]), inputs["policy_digest_computed"])
 
     def test_f1_detects_stale_digest_after_threshold_mutation(self):
         item = self.fixtures["INV08-01-F1"]
@@ -61,7 +62,9 @@ class Inv08SpecificationTests(unittest.TestCase):
         item = self.fixtures["INV08-01-F4"]
         inputs = item["inputs"]
         prior = inputs["reused_evaluation"]
-        self.assertEqual(inputs["evaluation_id"], prior["evaluation_id"])
+        self.assertEqual(inputs["previous_evaluation_id"], prior["evaluation_id"])
+        self.assertNotEqual(inputs["evaluation_id"], prior["evaluation_id"])
+        self.assertEqual(inputs["previous_policy_digest"], prior["evaluated_digest"])
         self.assertEqual(prior["evaluated_digest"], "sha256:afec5e5b5ede7c014e025575cc8db2bc4318d23c3a1b3bbd4a1179244cee91f9")
         self.assertNotEqual(prior["evaluated_digest"], inputs["evaluated_digest"])
         self.assertNotEqual(prior["policy_version"], inputs["policy_version"])
@@ -87,6 +90,11 @@ class Inv08SpecificationTests(unittest.TestCase):
             "POLICY_PREV_EVAL_UNVERIFIABLE", "POLICY_CONTEXT_MISMATCH",
             "POLICY_EVIDENCE_INCOMPLETE",
         })
+
+    def test_contract_required_input_fields_are_present(self):
+        required = set(self.spec["contract_input_required_fields"])
+        for fixture in self.spec["fixtures"]:
+            self.assertTrue(required.issubset(fixture["inputs"]))
 
     def test_phase_order_and_registry_failure_separation(self):
         self.assertEqual(self.spec["ordered_phases"], [
