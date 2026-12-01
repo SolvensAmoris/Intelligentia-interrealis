@@ -4,6 +4,10 @@ on:
   pull_request:
     paths:
       - "conformance/IS-001/v0.1/**"
+      - "conformance/IS-001/INV08/**"
+      - "tests/test_inv08_spec.py"
+      - "conformance/IS-001/INV08/**"
+      - "tests/test_inv08_spec.py"
       - "tools/validate_fixtures.py"
       - "tests/test_validate_fixtures.py"
       - ".github/workflows/is001-fixtures.yml"
@@ -32,3 +36,5 @@ jobs:
         run: python tools/validate_fixtures.py
       - name: Run validator unit tests
         run: python -m unittest discover -s tests -p "test_validate_fixtures.py" -v
+      - name: Run INV08 specification consistency tests
+        run: python -m unittest discover -s tests -p "test_inv08_spec.py" -v
