@@ -17,14 +17,18 @@ class Inv07SpecificationTests(unittest.TestCase):
         self.assertIs(self.spec["validated"], False)
 
     def test_sixteen_unique_fixtures(self):
-        self.assertEqual(len(self.fixtures), 16)
-        self.assertEqual(len(self.spec["fixtures"]), 16)
+        self.assertEqual(len(self.fixtures), 18)
+        self.assertEqual(len(self.spec["fixtures"]), 18)
 
     def test_reason_code_registry_is_provisional(self):
         registry = self.spec["reason_code_registry"]
         self.assertEqual(registry["status"], "PROPOSED_NOT_APPROVED")
         self.assertIn("AUTHORITY_SELF_ISSUED", registry["codes"])
         self.assertIn("AUTHORITY_ANCHOR_VERIFIED", registry["codes"])
+
+    def test_every_proposed_reason_code_has_a_fixture(self):
+        expected_codes = {fixture["expected"]["reason_code"] for fixture in self.spec["fixtures"]}
+        self.assertEqual(expected_codes, set(self.spec["reason_code_registry"]["codes"]))
 
     def test_ordered_phases_are_fixed(self):
         self.assertEqual(self.spec["ordered_phases"], [
