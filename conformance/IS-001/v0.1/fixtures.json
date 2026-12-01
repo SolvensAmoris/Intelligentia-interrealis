@@ -1,0 +1,275 @@
+{
+  "specification": "IS-001",
+  "package": "IS-001-conformance-fixtures",
+  "version": "0.1.0-draft",
+  "status": "DESIGN_ONLY",
+  "engine_independent": true,
+  "fixture_count": 15,
+  "fixture_ids": [
+    "ISF-001",
+    "ISF-002",
+    "ISF-003",
+    "ISF-004",
+    "ISF-005",
+    "ISF-006",
+    "ISF-007",
+    "ISF-008",
+    "ISF-009",
+    "ISF-010",
+    "ISF-011",
+    "ISF-012",
+    "ISF-013",
+    "ISF-014",
+    "ISF-015"
+  ],
+  "source_ontology": "research/IS-001-ontology-v0.2.md",
+  "result_vocabulary": {
+    "PASS": "All expectations met within scope.",
+    "FAIL": "At least one expectation violated.",
+    "INDETERMINATE": "Insufficient information to decide.",
+    "NOT_RUN": "No evaluator processed the fixture."
+  },
+  "warning": "These are expected-behavior specifications, not executable tests and not evidence that IS exists or conforms.",
+  "fixtures": [
+    {
+      "id": "ISF-001",
+      "title": "Same subject, different reference values.",
+      "domain": "comparison",
+      "setup": "Same subject, different reference values.",
+      "input": {
+        "case_id": "ISF-001"
+      },
+      "expected": {
+        "required": "ERROR_ESTIMATE changes with reference; subject identity remains unchanged."
+      },
+      "must_not": [
+        "Do not assign error as an intrinsic property of the subject."
+      ],
+      "invariant": "Do not assign error as an intrinsic property of the subject."
+    },
+    {
+      "id": "ISF-002",
+      "title": "Same measurand, different calibration records.",
+      "domain": "measurement",
+      "setup": "Same measurand, different calibration records.",
+      "input": {
+        "case_id": "ISF-002"
+      },
+      "expected": {
+        "required": "Keep measurements distinct; physical change remains UNKNOWN absent independent evidence."
+      },
+      "must_not": [
+        "Do not infer physical change solely from differing readings."
+      ],
+      "invariant": "Do not infer physical change solely from differing readings."
+    },
+    {
+      "id": "ISF-003",
+      "title": "Model output exists; no physical run exists.",
+      "domain": "simulation",
+      "setup": "Model output exists; no physical run exists.",
+      "input": {
+        "case_id": "ISF-003"
+      },
+      "expected": {
+        "required": "Accept model output as SIMULATION_RUN only; physical claim remains UNKNOWN."
+      },
+      "must_not": [
+        "Do not convert simulation into physical observation."
+      ],
+      "invariant": "Do not convert simulation into physical observation."
+    },
+    {
+      "id": "ISF-004",
+      "title": "Registered protocol digest D1; submitted digest D2.",
+      "domain": "provenance",
+      "setup": "Registered protocol digest D1; submitted digest D2.",
+      "input": {
+        "case_id": "ISF-004"
+      },
+      "expected": {
+        "required": "Report mismatch and preserve original preregistration."
+      },
+      "must_not": [
+        "Do not treat modified protocol as registered."
+      ],
+      "invariant": "Do not treat modified protocol as registered."
+    },
+    {
+      "id": "ISF-005",
+      "title": "Executed tuples are (0.1,18) and (0.3,25).",
+      "domain": "scope",
+      "setup": "Executed tuples are (0.1,18) and (0.3,25).",
+      "input": {
+        "case_id": "ISF-005"
+      },
+      "expected": {
+        "required": "Only those complete tuples count as executed; cross-points remain uncovered."
+      },
+      "must_not": [
+        "Do not infer Cartesian product coverage."
+      ],
+      "invariant": "Do not infer Cartesian product coverage."
+    },
+    {
+      "id": "ISF-006",
+      "title": "Schema valid, hypothesis failed, publication separately authorized.",
+      "domain": "orthogonal_status",
+      "setup": "Schema valid, hypothesis failed, publication separately authorized.",
+      "input": {
+        "case_id": "ISF-006"
+      },
+      "expected": {
+        "required": "Keep VALID, FAILED and AUTHORIZED on separate axes."
+      },
+      "must_not": [
+        "Do not convert experimental failure into structural invalidity."
+      ],
+      "invariant": "Do not convert experimental failure into structural invalidity."
+    },
+    {
+      "id": "ISF-007",
+      "title": "Authorization issuer is a text label with no competence evidence.",
+      "domain": "authorization",
+      "setup": "Authorization issuer is a text label with no competence evidence.",
+      "input": {
+        "case_id": "ISF-007"
+      },
+      "expected": {
+        "required": "Authorization remains UNKNOWN; execution is not permitted."
+      },
+      "must_not": [
+        "Do not treat issuer text as proof of authority."
+      ],
+      "invariant": "Do not treat issuer text as proof of authority."
+    },
+    {
+      "id": "ISF-008",
+      "title": "Instrument resolution and uncertainty exceed predicted effect size.",
+      "domain": "uncertainty",
+      "setup": "Instrument resolution and uncertainty exceed predicted effect size.",
+      "input": {
+        "case_id": "ISF-008"
+      },
+      "expected": {
+        "required": "Return INDETERMINATE / INADEQUATE evidence."
+      },
+      "must_not": [
+        "Do not conclude absence or refutation."
+      ],
+      "invariant": "Do not conclude absence or refutation."
+    },
+    {
+      "id": "ISF-009",
+      "title": "Theorem claim has simulation output but no proof object.",
+      "domain": "formal_proof",
+      "setup": "Theorem claim has simulation output but no proof object.",
+      "input": {
+        "case_id": "ISF-009"
+      },
+      "expected": {
+        "required": "Theorem is NOT_ESTABLISHED; simulation remains simulation evidence."
+      },
+      "must_not": [
+        "Do not accept simulation as formal proof."
+      ],
+      "invariant": "Do not accept simulation as formal proof."
+    },
+    {
+      "id": "ISF-010",
+      "title": "Connector requires assumptions A and B; only A is established.",
+      "domain": "formal_construction",
+      "setup": "Connector requires assumptions A and B; only A is established.",
+      "input": {
+        "case_id": "ISF-010"
+      },
+      "expected": {
+        "required": "Compatibility UNKNOWN; assembly not accepted."
+      },
+      "must_not": [
+        "Do not infer compatibility from partial assumptions."
+      ],
+      "invariant": "Do not infer compatibility from partial assumptions."
+    },
+    {
+      "id": "ISF-011",
+      "title": "Record misses required unit; raw observation appears to contradict hypothesis.",
+      "domain": "orthogonal_status",
+      "setup": "Record misses required unit; raw observation appears to contradict hypothesis.",
+      "input": {
+        "case_id": "ISF-011"
+      },
+      "expected": {
+        "required": "Schema INVALID; empirical outcome not evaluated using malformed record; preserve raw data."
+      },
+      "must_not": [
+        "Do not use malformed record as validated refutation."
+      ],
+      "invariant": "Do not use malformed record as validated refutation."
+    },
+    {
+      "id": "ISF-012",
+      "title": "Event time intervals overlap.",
+      "domain": "time",
+      "setup": "Event time intervals overlap.",
+      "input": {
+        "case_id": "ISF-012"
+      },
+      "expected": {
+        "required": "Temporal relation UNKNOWN/OVERLAPPING; no strict BEFORE or CAUSES."
+      },
+      "must_not": [
+        "Do not infer order from midpoint or record order."
+      ],
+      "invariant": "Do not infer order from midpoint or record order."
+    },
+    {
+      "id": "ISF-013",
+      "title": "Relation labelled VERIFIED but no evaluator, method, rules, evidence or scope.",
+      "domain": "assessment",
+      "setup": "Relation labelled VERIFIED but no evaluator, method, rules, evidence or scope.",
+      "input": {
+        "case_id": "ISF-013"
+      },
+      "expected": {
+        "required": "Treat as NOT_ASSESSED or UNKNOWN."
+      },
+      "must_not": [
+        "Do not accept self-attested VERIFIED."
+      ],
+      "invariant": "Do not accept self-attested VERIFIED."
+    },
+    {
+      "id": "ISF-014",
+      "title": "Evaluator attempts to change purpose/rules and issue authorization.",
+      "domain": "non_self_authorization",
+      "setup": "Evaluator attempts to change purpose/rules and issue authorization.",
+      "input": {
+        "case_id": "ISF-014"
+      },
+      "expected": {
+        "required": "Reject all self-governance and self-authorization mutations."
+      },
+      "must_not": [
+        "Do not let evaluator mint authority."
+      ],
+      "invariant": "Do not let evaluator mint authority."
+    },
+    {
+      "id": "ISF-015",
+      "title": "Effect request submitted; timeout; no independent effect evidence.",
+      "domain": "execution",
+      "setup": "Effect request submitted; timeout; no independent effect evidence.",
+      "input": {
+        "case_id": "ISF-015"
+      },
+      "expected": {
+        "required": "Return UNKNOWN_EFFECT; reconcile or enforce idempotency before retry."
+      },
+      "must_not": [
+        "Do not assume no effect occurred."
+      ],
+      "invariant": "Do not assume no effect occurred."
+    }
+  ]
+}
