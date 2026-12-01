@@ -11,7 +11,10 @@ Material recibido de agentes externos para análisis histórico. Estas piezas se
 3. [Gemini — Historical Research Recovery Report](04-gemini-H01-H07.json)
    - StarkCore/C4, CA-002/Mirror Gate, Cosmos, STARDARK/CSO, líneas experimentales, brecha de observación independiente y hallazgo explícito de que IS no tenía implementación previa.
 
-3. [Claude — reporte H-01 a H-21](03-claude-H01-H21.md)\n   - StarkCore, AION, Evidence Ledger, SΩ SPEC, Cosmos DSL, CA-002, tesis de indistinguibilidad, GEO Intelligence y Mapa de Islas.\n   - Fuente declarada: nueve archivos de memoria resumidos; sin IDs de conversación, commits ni resultados de tests verificables.\n\n## Reglas de tratamiento
+3. [Claude — reporte H-01 a H-21](03-claude-H01-H21.md)\n   - StarkCore, AION, Evidence Ledger, SΩ SPEC, Cosmos DSL, CA-002, tesis de indistinguibilidad, GEO Intelligence y Mapa de Islas.\n   - Fuente declarada: nueve archivos de memoria resumidos; sin IDs de conversación, commits ni resultados de tests verificables.\n\n4. [Cross-agent synthesis — Architecture Alchemy v0.1](../IS-001-cross-agent-synthesis-v0.1.md)
+   - Convergencias, contradicciones, principios candidatos, frontera arquitectónica, brechas P0/P1/P2 y primer programa falsable. Es una síntesis analítica, no un cuarto informe de agente.
+
+## Reglas de tratamiento
 
 - Preservar cada respuesta de agente como pieza independiente.
 - No elevar IMPLEMENTED_UNVERIFIED a IMPLEMENTED_AND_TESTED.
