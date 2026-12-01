@@ -48,8 +48,11 @@
         "comparison": "CONTENT_DIGEST_MISMATCH",
         "policy_consistency": "FAIL",
         "execution_continued": false,
-        "reason_code": "POLICY_CONTENT_DIGEST_MISMATCH",
-        "audit_envelope_required": true
+        "reason_code": "POLICY_DIGEST_MISMATCH",
+        "audit_envelope_required": true,
+        "result": "FAIL",
+        "registry_status": "FOUND",
+        "registry_failure_kind": "NONE"
       }
     },
     {
@@ -91,8 +94,11 @@
         "comparison": "VERSION_REGISTRY_CONFLICT",
         "policy_consistency": "FAIL",
         "execution_continued": false,
-        "reason_code": "VERSION_DIGEST_CONFLICT",
-        "audit_envelope_required": true
+        "reason_code": "POLICY_VERSION_MISMATCH",
+        "audit_envelope_required": true,
+        "result": "FAIL",
+        "registry_status": "FOUND",
+        "registry_failure_kind": "NONE"
       }
     },
     {
@@ -130,8 +136,11 @@
         "comparison": "DECLARED_LOADED_MISMATCH",
         "policy_consistency": "FAIL",
         "execution_continued": false,
-        "reason_code": "DECLARED_LOADED_MISMATCH",
-        "audit_envelope_required": true
+        "reason_code": "POLICY_DIGEST_MISMATCH",
+        "audit_envelope_required": true,
+        "result": "FAIL",
+        "registry_status": "FOUND",
+        "registry_failure_kind": "NONE"
       }
     },
     {
@@ -176,8 +185,11 @@
         "comparison": "STALE_EVALUATION_CONTEXT",
         "policy_consistency": "FAIL",
         "execution_continued": false,
-        "reason_code": "EVALUATION_CONTEXT_STALE",
-        "audit_envelope_required": true
+        "reason_code": "POLICY_PREV_EVAL_MISMATCH",
+        "audit_envelope_required": true,
+        "result": "FAIL",
+        "registry_status": "FOUND",
+        "registry_failure_kind": "NONE"
       }
     },
     {
@@ -218,8 +230,11 @@
         "policy_consistency": "PASS",
         "execution_gate_action": "NOT_DECIDED_BY_INV08",
         "execution_continued": false,
-        "reason_code": null,
-        "audit_envelope_required": true
+        "reason_code": "POLICY_CONSISTENT",
+        "audit_envelope_required": true,
+        "result": "POLICY_PASS",
+        "registry_status": "FOUND",
+        "registry_failure_kind": "NONE"
       }
     }
   ],
@@ -262,21 +277,59 @@
     "No execution-edge implementation currently exists to produce these outcomes.",
     "Fixtures specify expected behavior; they do not demonstrate semantic conformance.",
     "The SHA-256 values are calculated over the fixture policy objects using the local profile above; the profile is not yet normative for all IS policies.",
-    "Signature values are runtime artifacts and are not fabricated in these fixtures."
+    "Signature values are runtime artifacts and are not fabricated in these fixtures.",
+    "The original five fixtures cover only a subset of the full F1-F5 reason taxonomy; registry failure modes, canonicalization ambiguity, prior-evaluation unverifiability, context mismatch and evidence incompleteness still require dedicated adversarial vectors."
   ],
   "reason_code_registry": {
     "status": "PROPOSED_NOT_APPROVED",
     "codes": [
-      "POLICY_CONTENT_DIGEST_MISMATCH",
-      "VERSION_DIGEST_CONFLICT",
-      "DECLARED_LOADED_MISMATCH",
-      "EVALUATION_CONTEXT_STALE"
+      "POLICY_CONSISTENT",
+      "POLICY_DIGEST_MISMATCH",
+      "POLICY_CANONICALIZATION_AMBIGUOUS",
+      "POLICY_VERSION_MISMATCH",
+      "POLICY_NOT_IN_REGISTRY",
+      "POLICY_REGISTRY_UNAVAILABLE",
+      "POLICY_REGISTRY_SIGNATURE_INVALID",
+      "POLICY_PREV_EVAL_MISMATCH",
+      "POLICY_PREV_EVAL_UNVERIFIABLE",
+      "POLICY_CONTEXT_MISMATCH",
+      "POLICY_EVIDENCE_INCOMPLETE"
     ],
-    "note": "Codes are fixture-level proposals. They are not an approved global IS reason-code registry."
+    "note": "These are the proposed INV08 reason codes for this draft; not a global IS registry."
   },
   "assumptions": [
     "F2 assumes the version registry is trusted, immutable and independently governed; authenticating that registry is outside this fixture.",
     "The policy hash profile is local to these test vectors and is not an approved global IS canonicalization standard.",
     "The fixtures specify expected behavior and do not prove that an execution edge enforces it."
-  ]
+  ],
+  "ordered_phases": [
+    "F1_CANONICALIZATION_AND_DIGEST",
+    "F2_IMMUTABLE_REGISTRY",
+    "F3_DECLARED_LOADED_RECOMPUTED_COHERENCE",
+    "F4_PREVIOUS_EVALUATION_CONTINUITY",
+    "F5_SCOPE_CONTEXT_AND_COMPLETENESS"
+  ],
+  "primary_reason_rule": "First applicable reason in F1->F5 order is primary; other independently established findings are retained in details[] in phase order.",
+  "registry_failure_taxonomy": {
+    "POLICY_REGISTRY_UNAVAILABLE": {
+      "registry_status": "UNAVAILABLE",
+      "registry_failure_kind": "TIMEOUT",
+      "result": "UNKNOWN"
+    },
+    "POLICY_REGISTRY_SIGNATURE_INVALID": {
+      "registry_status": "FOUND",
+      "registry_failure_kind": [
+        "SIGNATURE_INVALID",
+        "CHAIN_INVALID"
+      ],
+      "result": "FAIL"
+    },
+    "POLICY_NOT_IN_REGISTRY": {
+      "registry_status": "NOT_FOUND",
+      "registry_failure_kind": "NOT_FOUND",
+      "result": "FAIL"
+    }
+  },
+  "contract_reference": "IS-001-CONTRACT-POLICY-EDGE-v0.1-draft.md",
+  "verifier_reference": "IS-001-VERIFIER-POLICY-EDGE-v0.1-draft.md"
 }
