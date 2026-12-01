@@ -57,6 +57,11 @@ class FixtureValidatorTests(unittest.TestCase):
         self.assertEqual(report["semantic_evaluation"], "NOT_RUN")
         self.assertTrue(all(f["evaluation_status"] == "NOT_RUN" for f in report["fixtures"]))
 
+    def test_non_finite_numeric_values_are_rejected(self):
+        package = copy.deepcopy(self.valid_package)
+        package["fixtures"][0]["input"]["bad_number"] = float("nan")
+        self.assertTrue(any("non-finite number" in e for e in validate_package(package)))
+
     def test_non_object_package_is_rejected(self):
         self.assertTrue(validate_package([]))
 
