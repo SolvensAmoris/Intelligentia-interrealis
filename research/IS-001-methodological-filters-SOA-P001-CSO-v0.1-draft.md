@@ -181,9 +181,9 @@ Reglas de no conversión:
 
 Esta sección establece fronteras de compatibilidad conceptual; no modifica los contratos existentes.
 
-- **INV-06 — UNKNOWN ≠ PASS:** la regla de (I_O) refuerza la prohibición de convertir falta de contraste en aceptación. La formulación y el artefacto de INV-06 deben verificarse por separado; este documento no afirma que exista un archivo INV-06 incorporado en `main`.
-- **INV-07 — NO SELF-AUTHORIZATION:** la independencia institucional y la procedencia de un ancla externa pueden aportar evidencia para examinar la gobernanza del ancla. Sin embargo, (I_O) no verifica firmas, cadenas de confianza, competencia, delegación, alcance, revocación ni vigencia de autoridad. El resultado de independencia no sustituye `AUTHORITY_PASS`, y `AUTHORITY_PASS` no equivale a autorización de una operación.
-- **INV-08 — NO SILENT POLICY MUTATION:** canonicalización y digest ayudan a identificar contenido y cambios de política. No demuestran invariancia epistémica, independencia del observador ni validez de la política. `POLICY_PASS` sigue significando consistencia de política dentro de INV-08; no equivale a `ACCEPT` global, autoridad, autorización o ejecución.
+- **INV-06 - UNKNOWN ≠ PASS:** la regla de (I_O) refuerza la prohibición de convertir falta de contraste en aceptación. La formulación y el artefacto de INV-06 deben verificarse por separado; este documento no afirma que exista un archivo INV-06 incorporado en `main`.
+- **INV-07 - NO SELF-AUTHORIZATION:** la independencia institucional y la procedencia de un ancla externa pueden aportar evidencia para examinar la gobernanza del ancla. Sin embargo, (I_O) no verifica firmas, cadenas de confianza, competencia, delegación, alcance, revocación ni vigencia de autoridad. El resultado de independencia no sustituye `AUTHORITY_PASS`, y `AUTHORITY_PASS` no equivale a autorización de una operación.
+- **INV-08 - NO SILENT POLICY MUTATION:** canonicalización y digest ayudan a identificar contenido y cambios de política. No demuestran invariancia epistémica, independencia del observador ni validez de la política. `POLICY_PASS` sigue significando consistencia de política dentro de INV-08; no equivale a `ACCEPT` global, autoridad, autorización o ejecución.
 
 La relación entre estas capas debe mantenerse explícita en cualquier integración futura. Ningún filtro metodológico puede saltarse las verificaciones propias de los invariantes operativos.
 
