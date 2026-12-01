@@ -1,22 +1,25 @@
 name: IS-001 fixture structure validation
-# INV08 policy-mutation specification consistency coverage
 
 on:
   pull_request:
     paths:
       - "conformance/IS-001/v0.1/**"
+      - "conformance/IS-001/INV07/**"
       - "conformance/IS-001/INV08/**"
       - "tools/validate_fixtures.py"
       - "tests/test_validate_fixtures.py"
+      - "tests/test_inv07_spec.py"
       - "tests/test_inv08_spec.py"
       - ".github/workflows/is001-fixtures.yml"
   push:
     branches: [main]
     paths:
       - "conformance/IS-001/v0.1/**"
+      - "conformance/IS-001/INV07/**"
       - "conformance/IS-001/INV08/**"
       - "tools/validate_fixtures.py"
       - "tests/test_validate_fixtures.py"
+      - "tests/test_inv07_spec.py"
       - "tests/test_inv08_spec.py"
       - ".github/workflows/is001-fixtures.yml"
 
@@ -37,5 +40,7 @@ jobs:
         run: python tools/validate_fixtures.py
       - name: Run validator unit tests
         run: python -m unittest discover -s tests -p "test_validate_fixtures.py" -v
+      - name: Run INV07 specification consistency tests
+        run: python -m unittest discover -s tests -p "test_inv07_spec.py" -v
       - name: Run INV08 specification consistency tests
         run: python -m unittest discover -s tests -p "test_inv08_spec.py" -v
