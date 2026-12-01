@@ -20,6 +20,10 @@ This profile exists to make these vectors reproducible. It is not yet an approve
 - **F4:** a prior evaluation identity and digest are reused after the policy version/content changes. The prior evaluation remains separately represented.
 - **F5:** policy content, version registry, decision envelope and loaded policy agree. Result is `policy_consistency=PASS`; execution authorization remains outside this invariant.
 
+## Reason codes and assumptions
+
+The four reason codes in the fixtures are **proposed, not approved** as a global IS taxonomy. F2 assumes a trusted, immutable and independently governed version registry; authenticating and governing that registry is outside this fixture. A caller-supplied registry digest is not a trust anchor.
+
 ## Required audit envelope
 
 Every outcome, including a block, requires a signed envelope with the complete policy identity, evaluated/declared/loaded/recomputed digests, comparison, result, timestamp, evaluator identity, reason code, execution-attempt identity, signature algorithm, key identifier and signature. The signature must cover the complete envelope except the signature field itself.
