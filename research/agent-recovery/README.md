@@ -9,7 +9,7 @@ Material recibido de agentes externos para análisis histórico. Estas piezas se
 2. [Investigador Forense — addendum re-pull H-06 a H-09](02-investigador-forense-addendum-H06-H09.md)
    - Evidence Graph, firma de estado S_t/I_A, SYNC_PROTOCOL/StarkCore Cosmos y hallazgo negativo sobre permisos.
 
-## Reglas de tratamiento
+3. [Claude — reporte H-01 a H-21](03-claude-H01-H21.md)\n   - StarkCore, AION, Evidence Ledger, SΩ SPEC, Cosmos DSL, CA-002, tesis de indistinguibilidad, GEO Intelligence y Mapa de Islas.\n   - Fuente declarada: nueve archivos de memoria resumidos; sin IDs de conversación, commits ni resultados de tests verificables.\n\n## Reglas de tratamiento
 
 - Preservar cada respuesta de agente como pieza independiente.
 - No elevar IMPLEMENTED_UNVERIFIED a IMPLEMENTED_AND_TESTED.
