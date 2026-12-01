@@ -1,0 +1,138 @@
+{
+  "report_title": "IS-001 — Historical Research Recovery Report — Gemini",
+  "ruling_criterion": "NO EVIDENCE -> NO ACCEPTANCE",
+  "findings": [
+    {
+      "id": "H-01",
+      "project_name": "StarkCore (STARKCORE-AI-GOV-001 / C4-FINAL-REPORT)",
+      "approximate_date": "2026",
+      "exact_source": "Conversaciones de Gemini, especificaciones/reportes en Gmail y capturas de documentación en entorno móvil (sin ID de conversación ni commit hash literal en este turno)",
+      "problem_addressed": "Ejecución no autorizada, suplantación de identidad operativa y controles fail-open en cadenas de suministro y pipelines",
+      "original_definitions_and_principles": [
+        "NO EVIDENCE -> NO ACCEPTANCE",
+        "DETECT != VERIFY != AUTHORIZE != EXECUTE",
+        "DAG causal como geometry of responsibility"
+      ],
+      "architecture_mechanism": "Ejecución fail-closed basada en evidencia, cadena de custodia criptográfica, DAG causal y canonicalización estructural",
+      "existing_code_specs_tests": "Especificaciones y reportes referenciados en contexto; código y logs de prueba no inspeccionados directamente aquí",
+      "demonstrated_vs_hypothetical": "Demostrado en contexto: existencia de specs y ejecución en entorno móvil aarch64. No verificado aquí: métricas auditadas o despliegue en producción",
+      "limitations_errors_discarded": "Falta de inspección directa de código y hashes de commit exactos en este turno para auditoría completa",
+      "potential_contribution_to_is": "Compuerta fail-closed guiada por evidencia, separación de fases y DAG de responsabilidad",
+      "classification": "IMPLEMENTED_UNVERIFIED"
+    },
+    {
+      "id": "H-02",
+      "project_name": "CA-002 / C4-002 y Mirror Gate",
+      "approximate_date": "2026-07 a 2026-11",
+      "exact_source": "Conversaciones de Gemini, Gmail (AT-002/CAL-01, CA-002/CA-003), repositorio gitlab.com/luis.albm77/ca002-gitlab-test (menciones a commits d620e88 y 6799696)",
+      "problem_addressed": "Deriva de identidad (identity drift), manipulación de etiquetas/proveniencia y ejecución no autorizada",
+      "original_definitions_and_principles": [
+        "Mirror Gate para cryptographic evidence-gating",
+        "Runtime defensivo fail-closed",
+        "Metadato/frase recurrente: solo curiosiaba"
+      ],
+      "architecture_mechanism": "Compuerta de verificación (Mirror Gate) y runtime fail-closed previo a la ejecución/aceptación",
+      "existing_code_specs_tests": "Repositorio ca002-gitlab-test y pruebas referenciadas en contexto; sin salida de tests directa en este turno",
+      "demonstrated_vs_hypothetical": "Reportado en contexto: pruebas de verificación y sellado en móvil. Hipotético/no verificado aquí: cobertura frente a vectores no probados",
+      "limitations_errors_discarded": "Riesgo de bloqueo estricto ante evidencia incompleta; ausencia de código fuente directo en este turno",
+      "potential_contribution_to_is": "Verificación en el borde de ejecución y control de deriva de identidad",
+      "classification": "IMPLEMENTED_UNVERIFIED"
+    },
+    {
+      "id": "H-03",
+      "project_name": "Cosmos / Solvens Cosmos",
+      "approximate_date": "2026-07 a 2026-10",
+      "exact_source": "Conversaciones de Gemini, capturas de arquitectura Solvens Cosmos y repositorio gitlab.com/luis.albm77/starkcore-hri-public",
+      "problem_addressed": "Orquestación por DAG, validación determinista y cómputo verificable en entorno aarch64",
+      "original_definitions_and_principles": [
+        "Identidad operacional vinculada a coherencia de trayectoria verificable (Axioma XIV en contexto)",
+        "Cómputo verificable end-to-end"
+      ],
+      "architecture_mechanism": "Núcleo/AST, orquestación DAG, capas de control/atestación y verificación determinista",
+      "existing_code_specs_tests": "Diagramas de arquitectura, specs de identidad/verificación y repo starkcore-hri-public",
+      "demonstrated_vs_hypothetical": "Reportado en contexto: prototipos y pruebas en terminal móvil. No verificado aquí: escalabilidad multi-nodo",
+      "limitations_errors_discarded": "Restricciones de hardware móvil (aarch64) frente a entornos distribuidos grandes",
+      "potential_contribution_to_is": "Estructura DAG para dependencias, trayectorias y validación determinista",
+      "classification": "IMPLEMENTED_UNVERIFIED"
+    },
+    {
+      "id": "H-04",
+      "project_name": "STARDARK y Criterio de Separación Ontológica (CSO)",
+      "approximate_date": "2026",
+      "exact_source": "Conversaciones de Gemini y resúmenes de contexto técnico",
+      "problem_addressed": "Dependencia de etiquetas mutables o afirmaciones declarativas frente a identidad estructural verificable",
+      "original_definitions_and_principles": [
+        "S(d) = Hash(Canonical(d))",
+        "Separación ontológica entre etiqueta mutable y estructura/trayectoria verificable"
+      ],
+      "architecture_mechanism": "Canonicalización estructural y hashing encadenado sobre trayectorias",
+      "existing_code_specs_tests": "Axiomas y criterios descritos en contexto; sin código ni tests verificados aquí",
+      "demonstrated_vs_hypothetical": "Formulación conceptual registrada en contexto; validación empírica independiente pendiente",
+      "limitations_errors_discarded": "Riesgo de sobre-normalización o pérdida de matices en la función Canonical(d)",
+      "potential_contribution_to_is": "Identidad estructural, persistencia y procedencia verificable",
+      "classification": "DESIGNED_ONLY"
+    },
+    {
+      "id": "H-05",
+      "project_name": "CausalForge, ATANOR, Criptocromo y Chip-4-Elementos",
+      "approximate_date": "2026-07 a 2026-11",
+      "exact_source": "Conversaciones de Gemini, Gmail y repositorios github.com/SolvensAmoris/criptocromo y github.com/SolvensAmoris/chip-4-elementos",
+      "problem_addressed": "Modelado de relaciones causales, transformaciones y trazabilidad experimental",
+      "original_definitions_and_principles": [
+        "Axiomas y comprobaciones experimentales referenciadas en contexto"
+      ],
+      "architecture_mechanism": "Módulos experimentales, comprobaciones axiomáticas y repositorios especializados",
+      "existing_code_specs_tests": "Repositorios y notas en contexto; sin evidencia de pruebas verificadas en este turno",
+      "demonstrated_vs_hypothetical": "Existencia de líneas experimentales y repositorios; generalización a IS pendiente",
+      "limitations_errors_discarded": "Evidencia fragmentada entre múltiples experimentos sin consolidación verificada aquí",
+      "potential_contribution_to_is": "Exploración de causalidad, estados y transformaciones",
+      "classification": "HYPOTHESIS_PENDING"
+    },
+    {
+      "id": "H-06",
+      "project_name": "Observación independiente del observador, inferencia y predicción",
+      "approximate_date": "2026",
+      "exact_source": "Resúmenes de conversaciones y contexto del usuario",
+      "problem_addressed": "Aislamiento del observador, inferencia y predicción sin sesgos ni mutaciones no observadas",
+      "original_definitions_and_principles": [],
+      "architecture_mechanism": "No especificado con evidencia técnica verificable en este turno",
+      "existing_code_specs_tests": "No evidenciado directamente",
+      "demonstrated_vs_hypothetical": "Sin resultados técnicos verificados disponibles",
+      "limitations_errors_discarded": "Vacío documental; no se asumen mecanismos sin evidencia",
+      "potential_contribution_to_is": "Tema a definir formalmente para IS",
+      "classification": "KNOWN_GAP"
+    },
+    {
+      "id": "H-07",
+      "project_name": "Intelligentia Interrealis (IS)",
+      "approximate_date": "N/A",
+      "exact_source": "Prompt del usuario (IS-001)",
+      "problem_addressed": "N/A — Concepto nuevo sin implementación previa",
+      "original_definitions_and_principles": [],
+      "architecture_mechanism": "Inexistente previamente",
+      "existing_code_specs_tests": "Ninguno previo",
+      "demonstrated_vs_hypothetical": "Ninguno previo",
+      "limitations_errors_discarded": "Prohibición absoluta de afirmar implementación existente o atribución retrospectiva",
+      "potential_contribution_to_is": "Objetivo de definición del proyecto IS",
+      "classification": "NOT_FOUND"
+    }
+  ],
+  "negative_findings": [
+    {
+      "item": "Afirmar implementación existente de IS",
+      "reason": "IS es un concepto nuevo; prohibición absoluta de inventar o afirmar antecedentes implementados."
+    },
+    {
+      "item": "Atribuir retrospectivamente ideas de otros proyectos a IS",
+      "reason": "Prohibición absoluta; cada pieza tenía su propio nombre y contexto original."
+    },
+    {
+      "item": "Tratar resúmenes conversacionales como pruebas verificadas",
+      "reason": "Criterio rector NO EVIDENCE -> NO ACCEPTANCE; falta evidencia directa verificada en este turno."
+    },
+    {
+      "item": "Escribir código o modificar repositorios",
+      "reason": "Restricción del rol de investigador técnico forense."
+    }
+  ]
+}
