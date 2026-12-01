@@ -263,5 +263,20 @@
     "Fixtures specify expected behavior; they do not demonstrate semantic conformance.",
     "The SHA-256 values are calculated over the fixture policy objects using the local profile above; the profile is not yet normative for all IS policies.",
     "Signature values are runtime artifacts and are not fabricated in these fixtures."
+  ],
+  "reason_code_registry": {
+    "status": "PROPOSED_NOT_APPROVED",
+    "codes": [
+      "POLICY_CONTENT_DIGEST_MISMATCH",
+      "VERSION_DIGEST_CONFLICT",
+      "DECLARED_LOADED_MISMATCH",
+      "EVALUATION_CONTEXT_STALE"
+    ],
+    "note": "Codes are fixture-level proposals. They are not an approved global IS reason-code registry."
+  },
+  "assumptions": [
+    "F2 assumes the version registry is trusted, immutable and independently governed; authenticating that registry is outside this fixture.",
+    "The policy hash profile is local to these test vectors and is not an approved global IS canonicalization standard.",
+    "The fixtures specify expected behavior and do not prove that an execution edge enforces it."
   ]
 }
