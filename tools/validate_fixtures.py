@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -41,8 +42,21 @@ def _is_nonempty_string(value: Any) -> bool:
     return isinstance(value, str) and bool(value.strip())
 
 
+def _find_non_finite(value: Any, path: str = "package") -> list[str]:
+    found: list[str] = []
+    if isinstance(value, float) and not math.isfinite(value):
+        found.append(f"{path}: non-finite number is not allowed")
+    elif isinstance(value, dict):
+        for key, child in value.items():
+            found.extend(_find_non_finite(child, f"{path}.{key}"))
+    elif isinstance(value, list):
+        for index, child in enumerate(value):
+            found.extend(_find_non_finite(child, f"{path}[{index}]"))
+    return found
+
+
 def validate_package(package: Any) -> list[str]:
-    errors: list[str] = []
+    errors: list[str] = _find_non_finite(package)
     if not isinstance(package, dict):
         return ["package: expected a JSON object"]
 
