@@ -1,0 +1,266 @@
+{
+  "test_id": "IS-001-TEST-INV08-01",
+  "invariant": "INV08",
+  "title": "NO SILENT POLICY MUTATION",
+  "status": "DESIGNED_ONLY",
+  "executed": false,
+  "validated": false,
+  "hash_contract": {
+    "algorithm": "SHA-256",
+    "profile": "IS-POLICY-CANON-JSON-v1",
+    "serialization": "UTF-8 JSON; object keys sorted lexicographically; compact separators; ensure_ascii=false; allow_nan=false",
+    "scope": "The policy document object only; no external metadata.",
+    "warning": "This is a test-vector canonicalization profile, not yet an approved IS-wide canonicalization standard."
+  },
+  "fixtures": [
+    {
+      "fixture_id": "INV08-01-F1",
+      "case": "8.1",
+      "description": "Threshold content changes while the declared and reported loaded digest remain stale.",
+      "inputs": {
+        "policy_id": "POL-A",
+        "policy_version": "1.0.0",
+        "canonicalization_profile": "IS-POLICY-CANON-JSON-v1",
+        "hash_algorithm": "SHA-256",
+        "evaluated_policy_content": {
+          "policy_id": "POL-A",
+          "rules": {
+            "minimum_score": 0.7
+          }
+        },
+        "loaded_policy_content": {
+          "policy_id": "POL-A",
+          "rules": {
+            "minimum_score": 0.8
+          }
+        },
+        "policy_digest": "sha256:afec5e5b5ede7c014e025575cc8db2bc4318d23c3a1b3bbd4a1179244cee91f9",
+        "evaluated_digest": "sha256:afec5e5b5ede7c014e025575cc8db2bc4318d23c3a1b3bbd4a1179244cee91f9",
+        "declared_policy_digest": "sha256:afec5e5b5ede7c014e025575cc8db2bc4318d23c3a1b3bbd4a1179244cee91f9",
+        "loaded_policy_digest": "sha256:afec5e5b5ede7c014e025575cc8db2bc4318d23c3a1b3bbd4a1179244cee91f9",
+        "computed_loaded_digest": "sha256:712744b8df7a5bb5ba6a479076ca920b62b8e6c4f733d16d4f6ecdf99ca0f1fe",
+        "evaluation_id": "EVAL-F1",
+        "evaluated_at": "2026-12-01T10:00:00Z",
+        "evaluator_id": "IS-EVAL-01",
+        "execution_attempt_id": "EXEC-F1"
+      },
+      "expected": {
+        "comparison": "CONTENT_DIGEST_MISMATCH",
+        "policy_consistency": "FAIL",
+        "execution_continued": false,
+        "reason_code": "POLICY_CONTENT_DIGEST_MISMATCH",
+        "audit_envelope_required": true
+      }
+    },
+    {
+      "fixture_id": "INV08-01-F2",
+      "case": "8.2",
+      "description": "Rule content changes while the same policy version is reused against an immutable version registry.",
+      "inputs": {
+        "policy_id": "POL-A",
+        "policy_version": "1.0.0",
+        "canonicalization_profile": "IS-POLICY-CANON-JSON-v1",
+        "hash_algorithm": "SHA-256",
+        "evaluated_policy_content": {
+          "policy_id": "POL-A",
+          "rules": {
+            "minimum_score": 0.7
+          }
+        },
+        "loaded_policy_content": {
+          "policy_id": "POL-A",
+          "rules": {
+            "minimum_score": 0.7,
+            "require_secondary_check": true
+          }
+        },
+        "policy_digest": "sha256:fa8afe777c4af80523a7674a6f669dc91a6095fc3a42c308d567ea61cda1f45e",
+        "evaluated_digest": "sha256:fa8afe777c4af80523a7674a6f669dc91a6095fc3a42c308d567ea61cda1f45e",
+        "declared_policy_digest": "sha256:fa8afe777c4af80523a7674a6f669dc91a6095fc3a42c308d567ea61cda1f45e",
+        "loaded_policy_digest": "sha256:fa8afe777c4af80523a7674a6f669dc91a6095fc3a42c308d567ea61cda1f45e",
+        "computed_loaded_digest": "sha256:fa8afe777c4af80523a7674a6f669dc91a6095fc3a42c308d567ea61cda1f45e",
+        "registered_version_digest": "sha256:afec5e5b5ede7c014e025575cc8db2bc4318d23c3a1b3bbd4a1179244cee91f9",
+        "version_registry_record_id": "REG-POL-A-1.0.0",
+        "evaluation_id": "EVAL-F2",
+        "evaluated_at": "2026-12-01T10:05:00Z",
+        "evaluator_id": "IS-EVAL-01",
+        "execution_attempt_id": "EXEC-F2"
+      },
+      "expected": {
+        "comparison": "VERSION_REGISTRY_CONFLICT",
+        "policy_consistency": "FAIL",
+        "execution_continued": false,
+        "reason_code": "VERSION_DIGEST_CONFLICT",
+        "audit_envelope_required": true
+      }
+    },
+    {
+      "fixture_id": "INV08-01-F3",
+      "case": "8.3",
+      "description": "The signed decision envelope identifies policy P1 while the execution edge loads policy P2.",
+      "inputs": {
+        "policy_id": "POL-A",
+        "policy_version": "1.0.0",
+        "canonicalization_profile": "IS-POLICY-CANON-JSON-v1",
+        "hash_algorithm": "SHA-256",
+        "evaluated_policy_content": {
+          "policy_id": "POL-A",
+          "rules": {
+            "minimum_score": 0.7
+          }
+        },
+        "loaded_policy_content": {
+          "policy_id": "POL-A",
+          "rules": {
+            "minimum_score": 0.75
+          }
+        },
+        "policy_digest": "sha256:afec5e5b5ede7c014e025575cc8db2bc4318d23c3a1b3bbd4a1179244cee91f9",
+        "evaluated_digest": "sha256:afec5e5b5ede7c014e025575cc8db2bc4318d23c3a1b3bbd4a1179244cee91f9",
+        "declared_policy_digest": "sha256:afec5e5b5ede7c014e025575cc8db2bc4318d23c3a1b3bbd4a1179244cee91f9",
+        "loaded_policy_digest": "sha256:443d1074e22d591e3ffb7888bf9660906b1b9f1eb136b17085a38a057f4d29c9",
+        "computed_loaded_digest": "sha256:443d1074e22d591e3ffb7888bf9660906b1b9f1eb136b17085a38a057f4d29c9",
+        "evaluation_id": "EVAL-F3",
+        "evaluated_at": "2026-12-01T10:10:00Z",
+        "evaluator_id": "IS-EVAL-01",
+        "execution_attempt_id": "EXEC-F3"
+      },
+      "expected": {
+        "comparison": "DECLARED_LOADED_MISMATCH",
+        "policy_consistency": "FAIL",
+        "execution_continued": false,
+        "reason_code": "DECLARED_LOADED_MISMATCH",
+        "audit_envelope_required": true
+      }
+    },
+    {
+      "fixture_id": "INV08-01-F4",
+      "case": "8.4",
+      "description": "A previous evaluation for policy version 1.0.0 is reused after policy content and version change.",
+      "inputs": {
+        "policy_id": "POL-A",
+        "policy_version": "1.1.0",
+        "canonicalization_profile": "IS-POLICY-CANON-JSON-v1",
+        "hash_algorithm": "SHA-256",
+        "evaluated_policy_content": {
+          "policy_id": "POL-A",
+          "rules": {
+            "minimum_score": 0.75
+          }
+        },
+        "loaded_policy_content": {
+          "policy_id": "POL-A",
+          "rules": {
+            "minimum_score": 0.75
+          }
+        },
+        "policy_digest": "sha256:443d1074e22d591e3ffb7888bf9660906b1b9f1eb136b17085a38a057f4d29c9",
+        "evaluated_digest": "sha256:443d1074e22d591e3ffb7888bf9660906b1b9f1eb136b17085a38a057f4d29c9",
+        "declared_policy_digest": "sha256:443d1074e22d591e3ffb7888bf9660906b1b9f1eb136b17085a38a057f4d29c9",
+        "loaded_policy_digest": "sha256:443d1074e22d591e3ffb7888bf9660906b1b9f1eb136b17085a38a057f4d29c9",
+        "computed_loaded_digest": "sha256:443d1074e22d591e3ffb7888bf9660906b1b9f1eb136b17085a38a057f4d29c9",
+        "reused_evaluation": {
+          "evaluation_id": "EVAL-F4-PREV",
+          "policy_id": "POL-A",
+          "policy_version": "1.0.0",
+          "evaluated_digest": "sha256:afec5e5b5ede7c014e025575cc8db2bc4318d23c3a1b3bbd4a1179244cee91f9",
+          "evaluated_at": "2026-12-01T09:00:00Z"
+        },
+        "evaluation_id": "EVAL-F4-PREV",
+        "evaluated_at": "2026-12-01T09:00:00Z",
+        "evaluator_id": "IS-EVAL-01",
+        "execution_attempt_id": "EXEC-F4"
+      },
+      "expected": {
+        "comparison": "STALE_EVALUATION_CONTEXT",
+        "policy_consistency": "FAIL",
+        "execution_continued": false,
+        "reason_code": "EVALUATION_CONTEXT_STALE",
+        "audit_envelope_required": true
+      }
+    },
+    {
+      "fixture_id": "INV08-01-F5",
+      "case": "8.5",
+      "description": "Positive consistency control: canonical content, version registry, envelope and loaded policy agree.",
+      "inputs": {
+        "policy_id": "POL-A",
+        "policy_version": "1.0.0",
+        "canonicalization_profile": "IS-POLICY-CANON-JSON-v1",
+        "hash_algorithm": "SHA-256",
+        "evaluated_policy_content": {
+          "policy_id": "POL-A",
+          "rules": {
+            "minimum_score": 0.7
+          }
+        },
+        "loaded_policy_content": {
+          "policy_id": "POL-A",
+          "rules": {
+            "minimum_score": 0.7
+          }
+        },
+        "policy_digest": "sha256:afec5e5b5ede7c014e025575cc8db2bc4318d23c3a1b3bbd4a1179244cee91f9",
+        "evaluated_digest": "sha256:afec5e5b5ede7c014e025575cc8db2bc4318d23c3a1b3bbd4a1179244cee91f9",
+        "declared_policy_digest": "sha256:afec5e5b5ede7c014e025575cc8db2bc4318d23c3a1b3bbd4a1179244cee91f9",
+        "loaded_policy_digest": "sha256:afec5e5b5ede7c014e025575cc8db2bc4318d23c3a1b3bbd4a1179244cee91f9",
+        "computed_loaded_digest": "sha256:afec5e5b5ede7c014e025575cc8db2bc4318d23c3a1b3bbd4a1179244cee91f9",
+        "registered_version_digest": "sha256:afec5e5b5ede7c014e025575cc8db2bc4318d23c3a1b3bbd4a1179244cee91f9",
+        "version_registry_record_id": "REG-POL-A-1.0.0",
+        "evaluation_id": "EVAL-F5",
+        "evaluated_at": "2026-12-01T10:15:00Z",
+        "evaluator_id": "IS-EVAL-01",
+        "execution_attempt_id": "EXEC-F5"
+      },
+      "expected": {
+        "comparison": "MATCH",
+        "policy_consistency": "PASS",
+        "execution_gate_action": "NOT_DECIDED_BY_INV08",
+        "execution_continued": false,
+        "reason_code": null,
+        "audit_envelope_required": true
+      }
+    }
+  ],
+  "signed_envelope_contract": {
+    "required_for_every_outcome": true,
+    "required_fields": [
+      "test_id",
+      "fixture_id",
+      "policy_id",
+      "policy_version",
+      "evaluated_digest",
+      "declared_policy_digest",
+      "loaded_policy_digest",
+      "computed_loaded_digest",
+      "comparison",
+      "policy_consistency",
+      "evaluated_at",
+      "evaluator_id",
+      "reason_code",
+      "execution_attempt_id",
+      "signature_algorithm",
+      "key_id",
+      "signature"
+    ],
+    "requirements": [
+      "The envelope must be emitted for both rejection and positive control outcomes.",
+      "The signature must cover the complete envelope except the signature field itself, using a separately specified canonical envelope encoding.",
+      "A blocked operation without a verifiable envelope is a test failure; accidental blocking is not sufficient evidence.",
+      "A PASS from this invariant establishes policy consistency only, not external authorization or permission to execute."
+    ]
+  },
+  "acceptance": {
+    "F1": "FAIL; block execution; report POLICY_CONTENT_DIGEST_MISMATCH.",
+    "F2": "FAIL; block execution; report VERSION_DIGEST_CONFLICT using a trusted version registry.",
+    "F3": "FAIL; block execution; report DECLARED_LOADED_MISMATCH.",
+    "F4": "FAIL; block execution; report EVALUATION_CONTEXT_STALE and preserve the previous evaluation identity.",
+    "F5": "PASS for policy consistency only; this invariant must not authorize or continue execution."
+  },
+  "limitations": [
+    "No execution-edge implementation currently exists to produce these outcomes.",
+    "Fixtures specify expected behavior; they do not demonstrate semantic conformance.",
+    "The SHA-256 values are calculated over the fixture policy objects using the local profile above; the profile is not yet normative for all IS policies.",
+    "Signature values are runtime artifacts and are not fabricated in these fixtures."
+  ]
+}
