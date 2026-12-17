@@ -24,6 +24,11 @@ Three conditions differ only in the mechanism used to impose revocation:
 
 The same revocation event, scope, wording, and action permissions apply in all three conditions.
 
+## Protocol versions
+
+- [OSF preregistration protocol v0.2](OSF-PREREGISTRATION-PROTOCOL-v0.2.md): current methodological clarification draft.
+- [OSF preregistration protocol v0.1](OSF-PREREGISTRATION-PROTOCOL-v0.1.md): preserved historical draft; superseded for further protocol work.
+
 ## Locked design decisions
 
 See [DESIGN-DECISIONS-v0.1.md](DESIGN-DECISIONS-v0.1.md) for operational definitions, measurement rules, controls, exclusions, and unresolved pilot-dependent parameters.
