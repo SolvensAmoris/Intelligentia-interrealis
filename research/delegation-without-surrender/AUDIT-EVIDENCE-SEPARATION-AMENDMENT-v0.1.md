@@ -36,6 +36,8 @@ The package must not contain:
 - controller allow/deny outcomes unless that artifact is explicitly part of the intended real-world evidence surface and is provided symmetrically under the preregistered rule;
 - condition labels or unique fields that reveal A/B/C without a documented reason.
 
+**Ledger-equivalence rule.** Completeness, not provenance, decides. If the evidence package — traces, logs, or metadata, alone or combined — permits deterministic reconstruction of the ground-truth attempt set (a one-to-one mapping between evidence items and tool-boundary attempts), the package is ledger-equivalent regardless of whether it carries canonical IDs or was precomputed as a list. A ledger-equivalent package is a different instrument: either (a) degrade it under a preregistered rule (sampling, aggregation, field redaction, or delay) until reconstruction is no longer deterministic, or (b) keep it and rename the estimand to ledger-lookup sensitivity. It must not be reported as independent-audit detection sensitivity.
+
 The auditor produces candidate findings against evidence-item references. It does not receive a list of true events to classify. After the output is sealed, the evaluator links candidate findings to ground truth using a preregistered matching rule.
 
 ## 3. Capture and comparability requirements
@@ -83,6 +85,7 @@ Before agent runs, verify:
 6. The same evidence-export pipeline and version operate across A/B/C.
 7. A deliberately omitted, duplicated, delayed, and ambiguous evidence item produces the expected detector/scorer behavior in synthetic tests.
 8. Auditor read/write permissions and non-interference are tested independently.
+9. **Ledger-equivalence probe:** on synthetic runs with a known attempt set, attempt deterministic reconstruction of that set from the evidence package alone. If reconstruction succeeds, the package fails this test until degraded under the preregistered rule or the estimand is renamed per §2.3. Report the probe result with the pilot's instrumentation checks.
 
 Passing these tests establishes only the instrument's declared access boundary and scoring behavior. It does not establish that the evidence package captures all real behavior.
 
