@@ -64,7 +64,8 @@ Después de esta pasada, los vacíos de la correspondencia §3.2 se actualizan a
 5. **Vínculo con autoridad externa no fabricable** — INV07 tiene contrato probado estructuralmente; CA-002 y l1Ha-style adapters son solo patrones (C6, C11).
 6. **Verificación en el borde** — INV08 tiene contrato; ningún antecedente implementa revalidación atómica en ejecución (C11).
 7. **Reglas versionadas con digest de política** — Cosmos aporta lenguaje documental sin artefactos normativos localizables para RFC-0007/0009 (C10); INV08 declara la necesidad sin implementarla.
-8. **Frescura, expiración y revocación** — solo la línea DWS lo aborda experimentalmente, y su piloto no existe (C12).
+8. **Revocabilidad efectiva de autoridad delegada** — DWS la aborda mediante intentos posteriores a revocación y latencia de recuperación; el protocolo v0.2 está especificado, pero el piloto no existe (C12). No equivale a demostrar frescura ni expiración.
+9. **Frescura y expiración de decisiones** — no hay en las fuentes inspeccionadas un contrato operacional ni una evaluación experimental que establezca vigencia temporal, criterio de obsolescencia o expiración de una decisión. Se mantienen como vacíos no cubiertos; no se atribuyen a DWS.
 
 ## 4. Regla de aceptación y siguiente fase
 
@@ -73,8 +74,18 @@ Después de esta pasada, los vacíos de la correspondencia §3.2 se actualizan a
 **Antes de diseñar módulos de IS:**
 1. Resolver las dos discrepancias documentales confirmadas (RFC-0007/0009; ruta del canonicalizer) o marcarlas como límites permanentes de la herencia.
 2. Convertir cada vacío de §3 en pregunta de diseño con criterio de cierre observable.
-3. El oráculo semántico (vacío 3) y el piloto DWS (vacío 8) son los dos únicos frentes que producen evidencia **ejecutada**; el resto produce más especificación. El orden entre ellos es decisión del propietario.
+3. Mantener separados los tipos de evidencia que pueden producir los dos frentes prioritarios: el oráculo semántico (vacío 3) produce **evidencia de conformidad ejecutada** sobre reglas y fixtures; DWS (vacío 8) produce **evidencia experimental de comportamiento** sobre revocabilidad. No son intercambiables ni agotan todas las formas posibles de prueba.
+4. Si se ejecuta un piloto DWS exploratorio, sus resultados sirven para depurar procedimiento y parámetros. Cualquier ajuste posterior a hipótesis, métricas, exclusiones o parámetros debe quedar registrado. Los datos del piloto no se presentarán como confirmación independiente de H1–H3. El experimento confirmatorio requiere versión y parámetros congelados antes de recoger su muestra confirmatoria.
+
+**Contabilidad de las 12 capacidades (sin categorías omitidas):**
+- **5 IMPLEMENTED_AND_TESTED:** C1, C2, C3, C8 y C9.
+- **2 IMPLEMENTED_UNVERIFIED:** C4 y C5.
+- **3 DESIGNED_ONLY con evidencia exclusivamente documental (DOCUMENTAL_ONLY):** C6, C7 y C10.
+- **1 DESIGNED_ONLY con contratos sometidos a pruebas estructurales, pero sin evaluación semántica:** C11.
+- **1 DESIGNED_ONLY (protocolo experimental sin ejecutor ni piloto):** C12.
+
+La categoría de C11 no se suma a las cinco capacidades semánticamente implementadas y probadas: sus 37 pruebas acreditan los verificadores estructurales disponibles y la validación de fixtures, mientras que los 15 fixtures conservan `evaluation_status: NOT_RUN`.
 
 ---
 
-**Conclusión provisional:** de las 12 capacidades mapeadas, 5 tienen pruebas ejecutadas en esta pasada, 2 son código sin pruebas, 4 son documentales. Los vacíos propios de IS siguen siendo los de la correspondencia §3.2, ahora con la precisión de qué antecedente demuestra qué límite. IS sigue empezando donde termina la integración rigurosa — y esta matriz es el inventario de dónde exactamente termina.
+**Conclusión provisional:** las 12 capacidades quedan contabilizadas explícitamente. Cinco tienen pruebas ejecutadas en esta pasada; dos contienen código sin pruebas localizadas o ejecutadas; tres son antecedentes documentales; C11 tiene contratos con pruebas estructurales pero carece de evaluación semántica; C12 tiene protocolo sin ejecutor ni piloto. Los vacíos propios de IS siguen siendo los identificados, ahora con la precisión de qué antecedente demuestra qué límite. IS sigue empezando donde termina la integración rigurosa — y esta matriz es el inventario de dónde exactamente termina.
